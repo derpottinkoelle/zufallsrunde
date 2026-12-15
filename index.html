@@ -79,30 +79,30 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 </style>
 </head>
 <body>
-<div id="map" aria-label="Karte"></div>
+<div id="map" data-ta="aria-label:mapLabel" aria-label="Karte"></div>
 <aside id="panel">
-<header><h1>Zufallsrunde</h1><span class="mute" id="where"></span></header>
+<header><h1 data-t="appName">Zufallsrunde</h1><span class="mute" id="where"></span></header>
 <div id="wx" hidden aria-live="polite"></div>
 <p id="rhein" hidden></p>
 
-<div class="seg" role="group" aria-label="Fortbewegung">
-<button id="m-foot" data-mode="foot">Zu Fuß</button>
-<button id="m-bike" data-mode="bike">Mit dem Rad</button>
+<div class="seg" role="group" data-ta="aria-label:modeLabel" aria-label="Fortbewegung">
+<button id="m-foot" data-mode="foot" data-t="btnFoot">Zu Fuß</button>
+<button id="m-bike" data-mode="bike" data-t="btnBike">Mit dem Rad</button>
 </div>
 
 <div>
-<h2>Wie viel Zeit habt ihr?</h2>
+<h2 data-t="hTime">Wie viel Zeit habt ihr?</h2>
 <div class="chips" id="durs"></div>
-<div class="row" style="margin-top:8px"><label for="min">Eigene Zeit</label><input type="number" id="min" min="10" max="300" step="5" inputmode="numeric"><span class="mute">Minuten</span></div>
+<div class="row" style="margin-top:8px"><label for="min" data-t="ownTime">Eigene Zeit</label><input type="number" id="min" min="10" max="300" step="5" inputmode="numeric"><span class="mute" data-t="minutes">Minuten</span></div>
 </div>
 
 <div>
-<h2>Was darf das Ziel sein?</h2>
+<h2 data-t="hGoal">Was darf das Ziel sein?</h2>
 <div class="chips" id="cats"></div>
-<p class="mute" style="margin-top:6px">Ohne Auswahl gibt es eine reine Zufallsrunde ohne Ziel.</p>
+<p class="mute" style="margin-top:6px" data-t="noSel">Ohne Auswahl gibt es eine reine Zufallsrunde ohne Ziel.</p>
 </div>
 
-<button class="go" id="go">Ziel ziehen und Runde planen</button>
+<button class="go" id="go" data-t="go">Ziel ziehen und Runde planen</button>
 <div id="status" aria-live="polite"></div>
 
 <div class="card" id="result" hidden>
@@ -112,45 +112,50 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 <p id="r-extract" hidden></p>
 <p id="r-wind" hidden></p>
 <div class="stats">
-<div><b id="r-km"></b><span>Kilometer</span></div>
-<div><b id="r-min"></b><span>Minuten ca.</span></div>
-<div><b id="r-goal"></b><span>bis zum Ziel</span></div>
+<div><b id="r-km"></b><span data-t="km">Kilometer</span></div>
+<div><b id="r-min"></b><span data-t="minApprox">Minuten ca.</span></div>
+<div><b id="r-goal"></b><span data-t="toGoal">bis zum Ziel</span></div>
 </div>
 <div class="row">
-<button class="sec" id="again">Andere Runde</button>
-<button class="sec" id="other">Anderes Ziel</button>
+<button class="sec" id="again" data-t="again">Andere Runde</button>
+<button class="sec" id="other" data-t="other">Anderes Ziel</button>
 </div>
 <div class="row" style="margin-top:8px">
 <button class="sec" id="visit">Ziel besucht ✓</button>
-<button class="sec" id="gpx">GPX speichern</button>
+<button class="sec" id="gpx" data-t="gpx">GPX speichern</button>
 </div>
 </div>
 
 <div class="card">
-<h2>Start und Standort</h2>
+<h2 data-t="hStart">Start und Standort</h2>
 <div class="row">
-<button class="sec" id="pick">Start auf Karte setzen</button>
-<button class="sec" id="here">Mein Standort als Start</button>
+<button class="sec" id="pick" data-t="pick">Start auf Karte setzen</button>
+<button class="sec" id="here" data-t="here">Mein Standort als Start</button>
 </div>
 <div class="row" style="margin-top:8px">
 <button class="sec" id="live" aria-pressed="false">Live-Standort anzeigen</button>
 </div>
-<p class="mute" style="margin-top:8px">Der Startpunkt bleibt nur auf diesem Gerät gespeichert. Zum Suchen von Zielen und Wegen wird er an OpenStreetMap-Dienste geschickt.</p>
+<p class="mute" style="margin-top:8px" data-t="privacy">Der Startpunkt bleibt nur auf diesem Gerät gespeichert. Zum Suchen von Zielen und Wegen wird er an OpenStreetMap-Dienste geschickt.</p>
 </div>
 
 <div class="card">
-<h2>Zusatzinfos</h2>
-<label class="check"><input type="checkbox" id="opt-rhein"> Rheinpegel Köln anzeigen</label>
-<p class="mute">Aktueller Wasserstand mit Hinweis, falls Uferwege überflutet sein könnten. Quelle: PEGELONLINE (WSV).</p>
+<h2 data-t="hExtra">Zusatzinfos</h2>
+<p class="mute" style="margin-bottom:6px" data-t="lang">Sprache</p>
+<div class="seg" role="group" data-ta="aria-label:lang" aria-label="Sprache" id="langs">
+<button data-lang="de">Hochdeutsch</button>
+<button data-lang="ksh">Kölsch</button>
+</div>
+<label class="check" style="margin-top:8px"><input type="checkbox" id="opt-rhein"> <span data-t="rheinOpt">Rheinpegel Köln anzeigen</span></label>
+<p class="mute" data-t="rheinDesc">Aktueller Wasserstand mit Hinweis, falls Uferwege überflutet sein könnten. Quelle: PEGELONLINE (WSV).</p>
 </div>
 
 <details class="card">
-<summary>Schon besucht (<span id="vcount">0</span>)</summary>
-<p class="mute">Besuchte Ziele werden nicht mehr gezogen.</p>
+<summary><span data-t="visitedH">Schon besucht</span> (<span id="vcount">0</span>)</summary>
+<p class="mute" data-t="visitedDesc">Besuchte Ziele werden nicht mehr gezogen.</p>
 <ul id="visited"></ul>
 </details>
 
-<p class="mute">Karte und Ziele © OpenStreetMap-Mitwirkende · Routen: FOSSGIS-Routingdienst (OSRM)</p>
+<p class="mute" data-t="credits">Karte und Ziele © OpenStreetMap-Mitwirkende · Routen: FOSSGIS-Routingdienst (OSRM)</p>
 </aside>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -161,6 +166,80 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ---------- Sprachen: Hochdeutsch und Kölsch ---------- */
+const T={
+de:{
+ appName:'Zufallsrunde',mapLabel:'Karte',modeLabel:'Fortbewegung',btnFoot:'Zu Fuß',btnBike:'Mit dem Rad',
+ hTime:'Wie viel Zeit habt ihr?',ownTime:'Eigene Zeit',minutes:'Minuten',hGoal:'Was darf das Ziel sein?',
+ noSel:'Ohne Auswahl gibt es eine reine Zufallsrunde ohne Ziel.',go:'Ziel ziehen und Runde planen',
+ km:'Kilometer',minApprox:'Minuten ca.',toGoal:'bis zum Ziel',again:'Andere Runde',other:'Anderes Ziel',
+ visit:'Ziel besucht ✓',visited:'Schon besucht',gpx:'GPX speichern',hStart:'Start und Standort',
+ pick:'Start auf Karte setzen',here:'Mein Standort als Start',liveOn:'Live-Standort anzeigen',liveOff:'Live-Standort aus',
+ privacy:'Der Startpunkt bleibt nur auf diesem Gerät gespeichert. Zum Suchen von Zielen und Wegen wird er an OpenStreetMap-Dienste geschickt.',
+ hExtra:'Zusatzinfos',lang:'Sprache',rheinOpt:'Rheinpegel Köln anzeigen',
+ rheinDesc:'Aktueller Wasserstand mit Hinweis, falls Uferwege überflutet sein könnten. Quelle: PEGELONLINE (WSV).',
+ visitedH:'Schon besucht',visitedDesc:'Besuchte Ziele werden nicht mehr gezogen.',visitedNone:'Noch nichts besucht.',removeItem:'Aus Liste entfernen',
+ credits:'Karte und Ziele © OpenStreetMap-Mitwirkende · Routen: FOSSGIS-Routingdienst (OSRM)',
+ whereSet:'Start gesetzt',whereNone:'Noch kein eigener Start, unten festlegen',
+ pickHint:'Tippt auf die Karte, um den Startpunkt zu setzen.',startSaved:'Startpunkt gespeichert.',
+ geoUnsupported:'Standort wird von diesem Browser nicht unterstützt.',geoDenied:'Standortzugriff wurde abgelehnt.',geoNotFound:'Standort nicht gefunden.',
+ locating:'Suche euren Standort …',startHere:'Startpunkt auf euren Standort gesetzt.',
+ mode_foot:'Zu Fuß',mode_bike:'Rad',min:'Min.',hrs:'Std.',
+ cat_park:'Park & Grün',cat_play:'Spielplatz',cat_bench:'Bank',cat_sight:'Aussicht & Geschichte',cat_snack:'Kiosk, Café, Bäcker',cat_water:'Wasser',cat_art:'Kunst',cat_church:'Kirche',cat_none:'Ohne Ziel',
+ fb_park:'Grünfläche',fb_play:'Spielplatz',fb_bench:'Bank',fb_sight:'Sehenswertes',fb_snack:'Kiosk',fb_water:'Wasser',fb_art:'Kunstwerk',fb_church:'Kirche',
+ busy:'OpenStreetMap-Server ausgelastet, neuer Versuch in {w} s …',loading:'Lade einmalig die Ziele der Umgebung aus OpenStreetMap …',
+ opDown:'Die Zielsuche (OpenStreetMap) antwortet gerade nicht.',fallback:'{m} Deshalb gibt es diesmal eine Zufallsrunde ohne Ziel, später einfach nochmal probieren.',
+ noGoal:'Kein passendes Ziel in Reichweite, deshalb eine Zufallsrunde ohne Ziel.',planning:'Plane die Runde …',
+ failed:'Das hat nicht geklappt: {m} Bitte gleich nochmal versuchen.',routeDown:'Der Routing-Dienst antwortet gerade nicht.',noRoute:'Keine Route gefunden.',
+ wx0:'klar',wx1:'überwiegend klar',wx2:'teils bewölkt',wx3:'bedeckt',wxFog:'Nebel',wxDrizzle:'Nieselregen',wxRain:'Regen',wxSnow:'Schnee',wxShower:'Regenschauer',wxSnowShower:'Schneeschauer',wxStorm:'Gewitter',
+ feels:'gefühlt',wind:'Wind {v} km/h aus {d}',rain3:'Regen in den nächsten 3 Std.: {p} %',
+ dirs:['Nord','Nordost','Ost','Südost','Süd','Südwest','West','Nordwest'],
+ windGood:'Hinweg gegen den Wind ({v} km/h), zurück mit Rückenwind. Gute Wahl.',windBad:'Hinweg mit Rückenwind, zurück geht es gegen {v} km/h Wind. Vielleicht „Anderes Ziel“?',
+ rhein:'Rhein in Köln: {m} m, {trend}',up:'steigend',down:'fallend',same:'gleichbleibend',
+ rheinVeryHigh:' · Hochwasser: Uferwege sind wahrscheinlich teilweise überflutet.',rheinHigh:' · Erhöhter Wasserstand: Wege direkt am Ufer können stellenweise unter Wasser stehen.',
+ rheinLow:' · Niedrigwasser',rheinNormal:' · normaler Wasserstand',rheinErr:'Rheinpegel gerade nicht abrufbar.',
+ capOsm:'Foto aus OpenStreetMap',capCommons:'Foto: Wikimedia Commons',capWiki:'Foto: Wikipedia',capNear:'Foto aus der Nähe (Wikimedia Commons)'
+},
+ksh:{
+ appName:'Zofallsrund',mapLabel:'Kaat',modeLabel:'Wie ehr ungerwähs sid',btnFoot:'Zo Foß',btnBike:'Met dem Rad',
+ hTime:'Wie vill Zigg hätt ehr?',ownTime:'Eije Zigg',minutes:'Minutte',hGoal:'Wat darf et Ziel sin?',
+ noSel:'Ohne Uswahl jitt et en Zofallsrund ohne Ziel.',go:'Loss jonn – Ziel trecke!',
+ km:'Kilometer',minApprox:'Minutte ungefähr',toGoal:'bes nohm Ziel',again:'Ander Rund',other:'Ander Ziel',
+ visit:'Wor ich ald ✓',visited:'Wor ich ald',gpx:'GPX speichere',hStart:'Start un Standort',
+ pick:'Start op de Kaat setze',here:'Wo ich ben, als Start',liveOn:'Live zeije, wo ich ben',liveOff:'Live-Standort us',
+ privacy:'Dä Startpunk bliev nur op dämm Jerät. För Ziele un Wääch ze söke, weed hä an OpenStreetMap jescheck.',
+ hExtra:'Extra-Infos',lang:'Sproch',rheinOpt:'Rheinpegel Kölle aanzeije',
+ rheinDesc:'Wie huh dä Rhing jrad steiht, met Hinweis, wann de Wääch am Ufer nass wääde künnte. Quell: PEGELONLINE (WSV).',
+ visitedH:'Wor ich ald',visitedDesc:'Wo ehr ald wort, dat weed nit mih jetrocke.',visitedNone:'Noch nix besök.',removeItem:'Us dr Liss nemme',
+ credits:'Kaat un Ziele © OpenStreetMap-Lück · Route: FOSSGIS-Routingdeens (OSRM)',
+ whereSet:'Start es jesatz',whereNone:'Noch keine eije Start, unge fasslääje',
+ pickHint:'Tipp op de Kaat, öm dä Start ze setze.',startSaved:'Startpunk es faßjehalde.',
+ geoUnsupported:'Dä Browser kann keine Standort.',geoDenied:'Dä Standort darf nit jefrog wääde.',geoNotFound:'Standort nit jefunge.',
+ locating:'Ich söke, wo ehr sid …',startHere:'Dä Start es jetz do, wo ehr sid.',
+ mode_foot:'Zo Foß',mode_bike:'Rad',min:'Min.',hrs:'Std.',
+ cat_park:'Park & Jrön',cat_play:'Spillplatz',cat_bench:'Bank',cat_sight:'Ussich & Jeschichte',cat_snack:'Büdche, Café, Bäcker',cat_water:'Wasser',cat_art:'Kuns',cat_church:'Kirch',cat_none:'Ohne Ziel',
+ fb_park:'Jrönfläch',fb_play:'Spillplatz',fb_bench:'Bank',fb_sight:'Jet ze sinn',fb_snack:'Büdche',fb_water:'Wasser',fb_art:'Kunswerk',fb_church:'Kirch',
+ busy:'OpenStreetMap hät jrad ze vill ze dun, neue Versöök en {w} s …',loading:'Ich hol eimol de Ziele us dr Ömjebung bei OpenStreetMap …',
+ opDown:'De Zielsök (OpenStreetMap) antwoot jrad nit.',fallback:'{m} Dröm jitt et hück en Zofallsrund ohne Ziel – späder eifach nochens probeere.',
+ noGoal:'Kei passend Ziel en dr Nöh, dröm en Zofallsrund ohne Ziel.',planning:'Ich plan de Rund …',
+ failed:'Dat hät nit jeklapp: {m} Bitte jlich nochens versöke.',routeDown:'Dä Routing-Deens antwoot jrad nit.',noRoute:'Kein Rout jefunge.',
+ wx0:'klor',wx1:'miets klor',wx2:'e bessche Wolke',wx3:'alles jrau',wxFog:'Nevvel',wxDrizzle:'Fisselrään',wxRain:'Rään',wxSnow:'Schnei',wxShower:'Rääneschuur',wxSnowShower:'Schneischuur',wxStorm:'Jewitter',
+ feels:'jefööhlt',wind:'Wind {v} km/h us {d}',rain3:'Rään en de nächste 3 Stund: {p} %',
+ dirs:['Nord','Nordoss','Oss','Südoss','Süd','Südwess','Wess','Nordwess'],
+ windGood:'Hin jäje dä Wind ({v} km/h), zeröck met Röckewind. Joot jemaht!',windBad:'Hin met Röckewind, zeröck jeiht et jäje {v} km/h Wind. Velleich „Ander Ziel“?',
+ rhein:'Dr Rhing en Kölle: {m} m, {trend}',up:'steich',down:'fällt',same:'bliev jlich',
+ rheinVeryHigh:' · Huhwasser: De Wääch am Ufer stonn wahrscheinlich deils unger Wasser.',rheinHigh:' · Dä Rhing es jet höher: Wääch direk am Ufer künnte stellewies nass sin.',
+ rheinLow:' · winnich Wasser',rheinNormal:' · normale Wasserstand',rheinErr:'Rheinpegel jrad nit ze krije.',
+ capOsm:'Foto us OpenStreetMap',capCommons:'Foto: Wikimedia Commons',capWiki:'Foto: Wikipedia',capNear:'Foto us dr Nöh (Wikimedia Commons)'
+}};
+const t=(k,v={})=>{const s=(T[S.lang]&&T[S.lang][k])??T.de[k]??k;return typeof s==='string'?s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??''):s};
+function applyLang(){
+  document.documentElement.lang=S.lang==='ksh'?'ksh':'de';
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll('[data-ta]').forEach(el=>{const [a,k]=el.dataset.ta.split(':');el.setAttribute(a,t(k))});
+  document.querySelectorAll('#langs [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
+}
 
 const DEFAULT_START=[50.9375,6.9603]; // Köln-Mitte; eigener Start wird nur im Gerät gespeichert
 const MODES={
@@ -180,7 +259,8 @@ const CATS={
 const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'];
 const OSRM='https://routing.openstreetmap.de';
 
-let S=Object.assign({start:null,mode:'foot',min:{foot:30,bike:60},cats:['park','play','sight','water'],visited:{},last:null},load('zr-state',{}));
+let S=Object.assign({start:null,mode:'foot',min:{foot:30,bike:60},cats:['park','play','sight','water'],visited:{},last:null,lang:'de'},load('zr-state',{}));
+applyLang();
 const persist=()=>save('zr-state',S);
 let wxReady=false; // Wetter erst laden, wenn alles initialisiert ist
 const modeCats=()=>Object.keys(CATS).filter(k=>!(S.mode==='bike'&&CATS[k].footOnly));
@@ -209,35 +289,37 @@ function setStart(ll,pan){
   if(pan)map.setView(S.start,15);
   updateWhere();if(wxReady)loadWeather();
 }
-function updateWhere(){$('#where').textContent=S.start?'Start gesetzt':'Noch kein eigener Start, unten festlegen'}
+function updateWhere(){$('#where').textContent=t(S.start?'whereSet':'whereNone')}
 if(S.start)setStart(S.start);else updateWhere();
 
 $('#pick').addEventListener('click',()=>{picking=!picking;$('#map').classList.toggle('picking',picking);
-  setStatus(picking?'Tippt auf die Karte, um den Startpunkt zu setzen.':'',false,picking)});
-map.on('click',e=>{if(!picking)return;picking=false;$('#map').classList.remove('picking');setStart([e.latlng.lat,e.latlng.lng]);setStatus('Startpunkt gespeichert.')});
+  setStatus(picking?t('pickHint'):'',false,picking)});
+map.on('click',e=>{if(!picking)return;picking=false;$('#map').classList.remove('picking');setStart([e.latlng.lat,e.latlng.lng]);setStatus(t('startSaved'))});
 
-function locate(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no(new Error('Standort wird von diesem Browser nicht unterstützt.'));
-  navigator.geolocation.getCurrentPosition(p=>ok([p.coords.latitude,p.coords.longitude]),e=>no(new Error(e.code===1?'Standortzugriff wurde abgelehnt.':'Standort nicht gefunden.')),{enableHighAccuracy:true,timeout:15000})})}
-$('#here').addEventListener('click',async()=>{setStatus('Suche euren Standort …');try{setStart(await locate(),true);setStatus('Startpunkt auf euren Standort gesetzt.')}catch(e){setStatus(e.message,true)}});
+function locate(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no(new Error(t('geoUnsupported')));
+  navigator.geolocation.getCurrentPosition(p=>ok([p.coords.latitude,p.coords.longitude]),e=>no(new Error(t(e.code===1?'geoDenied':'geoNotFound'))),{enableHighAccuracy:true,timeout:15000})})}
+$('#here').addEventListener('click',async()=>{setStatus(t('locating'));try{setStart(await locate(),true);setStatus(t('startHere'))}catch(e){setStatus(e.message,true)}});
 
+const liveLabel=()=>{$('#live').textContent=t(watchId!==null?'liveOff':'liveOn')};
+liveLabel();
 $('#live').addEventListener('click',()=>{
   const b=$('#live');
-  if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;if(meMk){meMk.remove();meMk=null}b.setAttribute('aria-pressed','false');b.textContent='Live-Standort anzeigen';return}
-  if(!navigator.geolocation)return setStatus('Standort wird nicht unterstützt.',true);
+  if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;if(meMk){meMk.remove();meMk=null}b.setAttribute('aria-pressed','false');liveLabel();return}
+  if(!navigator.geolocation)return setStatus(t('geoUnsupported'),true);
   let first=true;
   watchId=navigator.geolocation.watchPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];
     if(!meMk)meMk=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]}),interactive:false}).addTo(map);else meMk.setLatLng(ll);
-    if(first){map.panTo(ll);first=false}},e=>setStatus(e.code===1?'Standortzugriff wurde abgelehnt.':'Standort nicht gefunden.',true),{enableHighAccuracy:true});
-  b.setAttribute('aria-pressed','true');b.textContent='Live-Standort aus';
+    if(first){map.panTo(ll);first=false}},e=>setStatus(t(e.code===1?'geoDenied':'geoNotFound'),true),{enableHighAccuracy:true});
+  b.setAttribute('aria-pressed','true');liveLabel();
 });
 
 /* ---------- Bedienelemente ---------- */
 function renderControls(){
   for(const m in MODES)$('#m-'+m).setAttribute('aria-pressed',S.mode===m);
   const cur=S.min[S.mode];
-  $('#durs').innerHTML=MODES[S.mode].durs.map(d=>`<button class="chip" data-d="${d}" aria-pressed="${d===cur}">${d<60?d+' Min.':(d/60).toLocaleString('de-DE')+' Std.'}</button>`).join('');
+  $('#durs').innerHTML=MODES[S.mode].durs.map(d=>`<button class="chip" data-d="${d}" aria-pressed="${d===cur}">${d<60?d+' '+t('min'):(d/60).toLocaleString('de-DE')+' '+t('hrs')}</button>`).join('');
   $('#min').value=cur;
-  $('#cats').innerHTML=modeCats().map(k=>`<button class="chip" data-c="${k}" aria-pressed="${S.cats.includes(k)}">${CATS[k].n}</button>`).join('');
+  $('#cats').innerHTML=modeCats().map(k=>`<button class="chip" data-c="${k}" aria-pressed="${S.cats.includes(k)}">${esc(t('cat_'+k))}</button>`).join('');
 }
 renderControls();
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;S.mode=b.dataset.mode;persist();renderControls()});
@@ -265,7 +347,7 @@ async function overpass(q){
     catch(e){
       if(a>=2)throw e;
       const w=5*(a+1);
-      setStatus(`OpenStreetMap-Server ausgelastet, neuer Versuch in ${w} s …`);
+      setStatus(t('busy',{w}));
       await new Promise(r=>setTimeout(r,w*1000));
     }
   }
@@ -278,7 +360,7 @@ function overpassOnce(q){
     .then(r=>{if(!r.ok)throw new Error('Overpass '+r.status);return r.json()})
     .then(j=>{if(!j||!Array.isArray(j.elements)||(j.remark&&/runtime error|out of memory/i.test(j.remark)))throw new Error('Overpass unvollständig');return j})
     .then(j=>{ctrls.forEach((c,k)=>k!==i&&c.abort());return j})))
-  .catch(()=>{throw new Error('Die Zielsuche (OpenStreetMap) antwortet gerade nicht.')})
+  .catch(()=>{throw new Error(t('opDown'))})
   .finally(()=>clearTimeout(timer));
 }
 async function getPois(start){
@@ -291,8 +373,8 @@ async function getPois(start){
     const cats=modeCats();
     const parts=cats.flatMap(k=>CATS[k].q).map(x=>x+';').join('');
     const t0=Date.now();
-    const tick=setInterval(()=>setStatus(`Lade einmalig die Ziele der Umgebung aus OpenStreetMap … ${Math.round((Date.now()-t0)/1000)} s`),1000);
-    setStatus('Lade einmalig die Ziele der Umgebung aus OpenStreetMap …');
+    const tick=setInterval(()=>setStatus(`${t('loading')} ${Math.round((Date.now()-t0)/1000)} s`),1000);
+    setStatus(t('loading'));
     let j;
     try{j=await overpass(`[out:json][timeout:80][bbox:${s.toFixed(4)},${w.toFixed(4)},${n.toFixed(4)},${e.toFixed(4)}];(${parts});out center tags;`)}
     catch(err){if(hit)return expand(hit.pois,start);throw err}   // lieber veraltete Liste als gar keine
@@ -310,7 +392,7 @@ async function getPois(start){
   }
   return expand(pois,start);
 }
-const expand=(pois,start)=>pois.map(p=>({id:p.i,ll:p.l,cat:p.c,name:p.n||CATS[p.c].fb,named:!!p.n,d:dist(start,p.l),wd:p.w,wp:p.p,cm:p.m,img:p.g}));
+const expand=(pois,start)=>pois.map(p=>({id:p.i,ll:p.l,cat:p.c,name:p.n,named:!!p.n,d:dist(start,p.l),wd:p.w,wp:p.p,cm:p.m,img:p.g}));
 function choose(pois,r,exclude){
   const fresh=pois.filter(p=>S.cats.includes(p.cat)&&!S.visited[p.id]&&p.id!==exclude);
   let c=fresh.filter(p=>p.d>=r*.4&&p.d<=r);
@@ -327,9 +409,9 @@ async function route(pts){
   const coords=pts.map(p=>`${p[1].toFixed(6)},${p[0].toFixed(6)}`).join(';');
   const ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);
   const r=await fetch(`${OSRM}/${MODES[S.mode].profile}/route/v1/driving/${coords}?overview=full&geometries=geojson&continue_straight=true`,{signal:ac.signal})
-    .catch(()=>{throw new Error('Der Routing-Dienst antwortet gerade nicht.')}).finally(()=>clearTimeout(to));
+    .catch(()=>{throw new Error(t('routeDown'))}).finally(()=>clearTimeout(to));
   if(!r.ok)throw new Error('Routing '+r.status);
-  const j=await r.json();if(j.code!=='Ok'||!j.routes.length)throw new Error('Keine Route gefunden.');
+  const j=await r.json();if(j.code!=='Ok'||!j.routes.length)throw new Error(t('noRoute'));
   return {dist:j.routes[0].distance,line:j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]])};
 }
 function loopVia(start,goal,scale){
@@ -347,13 +429,13 @@ async function plan(keepGoal){
     let goal=keepGoal&&cur?cur.goal:null;
     if(!goal&&S.cats.some(k=>modeCats().includes(k))){
       let pois=[];
-      try{pois=await getPois(start)}catch(e){note=e.message+' Deshalb gibt es diesmal eine Zufallsrunde ohne Ziel, später einfach nochmal probieren.'}
+      try{pois=await getPois(start)}catch(e){note=t('fallback',{m:e.message})}
       const p=choose(pois,r,cur&&cur.goal.id);
-      if(p)goal={id:p.id,ll:p.ll,name:p.name,cat:CATS[p.cat].n,wd:p.wd,wp:p.wp,cm:p.cm,img:p.img};
-      else if(pois.length)note='Kein passendes Ziel in Reichweite, deshalb eine Zufallsrunde ohne Ziel.';
+      if(p)goal={id:p.id,ll:p.ll,name:p.name,ck:p.cat,wd:p.wd,wp:p.wp,cm:p.cm,img:p.img};
+      else if(pois.length)note=t('noGoal');
     }
-    if(!goal)goal={id:null,ll:dest(start,rnd(0,360),r*.85),name:'Zufallsrunde',cat:'Ohne Ziel'};
-    setStatus('Plane die Runde …');
+    if(!goal)goal={id:null,ll:dest(start,rnd(0,360),r*.85),name:'',ck:'none'};
+    setStatus(t('planning'));
     let best=null,scale=1;
     for(let i=0;i<3;i++){
       const g=goal.id?goal.ll:dest(start,bearing(start,goal.ll),dist(start,goal.ll)*scale);
@@ -368,26 +450,30 @@ async function plan(keepGoal){
     cur={goal,start,dist:best.dist,line:best.line,mode:S.mode,minutes};
     S.last=cur;persist();
     draw(true);setStatus(note,false,!!note);
-  }catch(e){setStatus('Das hat nicht geklappt: '+e.message+' Bitte gleich nochmal versuchen.',true)}
+  }catch(e){setStatus(t('failed',{m:e.message}),true)}
   finally{busy=false;$('#go').disabled=false}
 }
+// Name und Kategorie immer in der aktuellen Sprache (ältere gespeicherte Runden haben nur Text)
+const goalCat=g=>g.ck?t('cat_'+g.ck):(g.cat||'');
+const goalName=g=>!g.id?t('appName'):g.name||(g.ck?t('fb_'+g.ck):'');
 function draw(fit){
   if(!cur)return;
   if(routeLn)routeLn.remove();
   routeLn=L.polyline(cur.line,{color:getComputedStyle(document.documentElement).getPropertyValue('--route').trim()||'#e4572e',weight:6,opacity:.9}).addTo(map);
   if(goalMk)goalMk.remove();
-  goalMk=L.marker(cur.goal.ll,{icon:icon('goal'),title:cur.goal.name}).addTo(map).bindTooltip(cur.goal.name);
+  const gname=goalName(cur.goal);
+  goalMk=L.marker(cur.goal.ll,{icon:icon('goal'),title:gname}).addTo(map).bindTooltip(gname);
   if(!startMk)startMk=L.marker(cur.start,{icon:icon('start')}).addTo(map).bindTooltip('Start');
   if(fit)map.fitBounds(routeLn.getBounds(),{padding:[30,30]});
   const m=MODES[cur.mode];
   $('#result').hidden=false;
-  $('#r-cat').textContent=cur.goal.cat+' · '+m.n;
-  $('#r-name').textContent=cur.goal.name;
+  $('#r-cat').textContent=goalCat(cur.goal)+' · '+t('mode_'+cur.mode);
+  $('#r-name').textContent=gname;
   $('#r-km').textContent=fmtKm(cur.dist);
   $('#r-min').textContent=Math.round(cur.dist/m.mpm);
   $('#r-goal').textContent=fmtM(dist(cur.start,cur.goal.ll));
   $('#visit').disabled=!cur.goal.id||!!S.visited[cur.goal.id];
-  $('#visit').textContent=cur.goal.id&&S.visited[cur.goal.id]?'Schon besucht':'Ziel besucht ✓';
+  $('#visit').textContent=t(cur.goal.id&&S.visited[cur.goal.id]?'visited':'visit');
   renderWind();renderPhoto();
 }
 $('#go').addEventListener('click',()=>plan(false));
@@ -396,9 +482,8 @@ $('#other').addEventListener('click',()=>plan(false));
 
 /* ---------- Wetter (Open-Meteo, ohne Schlüssel) ---------- */
 let wx=null;
-const WMO=c=>c===0?['☀️','klar']:c<=2?['🌤️',c===1?'überwiegend klar':'teils bewölkt']:c===3?['☁️','bedeckt']:c<=48?['🌫️','Nebel']:c<=57?['🌦️','Nieselregen']:c<=67?['🌧️','Regen']:c<=77?['🌨️','Schnee']:c<=82?['🌦️','Regenschauer']:c<=86?['🌨️','Schneeschauer']:['⛈️','Gewitter'];
-const DIRS=['Nord','Nordost','Ost','Südost','Süd','Südwest','West','Nordwest'];
-const dirName=d=>DIRS[Math.round(d/45)%8];
+const WMO=c=>c===0?['☀️','wx0']:c<=2?['🌤️',c===1?'wx1':'wx2']:c===3?['☁️','wx3']:c<=48?['🌫️','wxFog']:c<=57?['🌦️','wxDrizzle']:c<=67?['🌧️','wxRain']:c<=77?['🌨️','wxSnow']:c<=82?['🌦️','wxShower']:c<=86?['🌨️','wxSnowShower']:['⛈️','wxStorm'];
+const dirName=d=>t('dirs')[Math.round(d/45)%8];
 async function loadWeather(){
   const s=S.start||DEFAULT_START;
   try{
@@ -409,16 +494,16 @@ async function loadWeather(){
   }catch(e){}
 }
 function renderWx(){
-  if(!wx)return;const [ic,txt]=WMO(wx.code),el=$('#wx');
+  if(!wx)return;const [ic,k]=WMO(wx.code),el=$('#wx');
   el.hidden=false;el.classList.toggle('warn',wx.rain>=60||wx.code>=95);
-  el.innerHTML=`<span class="ic" aria-hidden="true">${ic}</span><span><b>${Math.round(wx.t)}°</b> ${esc(txt)}, gefühlt ${Math.round(wx.f)}°<small>Wind ${Math.round(wx.ws)} km/h aus ${dirName(wx.wd)} · Regen in den nächsten 3 Std.: ${Math.round(wx.rain)} %</small></span>`;
+  el.innerHTML=`<span class="ic" aria-hidden="true">${ic}</span><span><b>${Math.round(wx.t)}°</b> ${esc(t(k))}, ${esc(t('feels'))} ${Math.round(wx.f)}°<small>${esc(t('wind',{v:Math.round(wx.ws),d:dirName(wx.wd)}))} · ${esc(t('rain3',{p:Math.round(wx.rain)}))}</small></span>`;
 }
 function renderWind(){
   const p=$('#r-wind');p.hidden=true;
   if(!wx||!cur||cur.mode!=='bike'||wx.ws<10)return;
   const b=bearing(cur.start,cur.goal.ll),diff=Math.abs(((b-wx.wd)+540)%360-180);
-  if(diff<60){p.textContent=`Hinweg gegen den Wind (${Math.round(wx.ws)} km/h), zurück mit Rückenwind. Gute Wahl.`;p.hidden=false}
-  else if(diff>120){p.textContent=`Hinweg mit Rückenwind, zurück geht es gegen ${Math.round(wx.ws)} km/h Wind. Vielleicht „Anderes Ziel“?`;p.hidden=false}
+  if(diff<60){p.textContent=t('windGood',{v:Math.round(wx.ws)});p.hidden=false}
+  else if(diff>120){p.textContent=t('windBad',{v:Math.round(wx.ws)});p.hidden=false}
 }
 wxReady=true;loadWeather();setInterval(loadWeather,15*60000);
 
@@ -431,15 +516,15 @@ async function loadRhein(){
     const [cm,ms]=await Promise.all([fetch(PEGEL+'/currentmeasurement.json').then(r=>r.json()),fetch(PEGEL+'/measurements.json?start=PT3H').then(r=>r.json())]);
     if(!S.rhein)return;
     const v=cm.value,d=ms.length>1?ms[ms.length-1].value-ms[0].value:0;
-    const trend=d>=3?'steigend':d<=-3?'fallend':'gleichbleibend';
+    const trend=t(d>=3?'up':d<=-3?'down':'same');
     const veryHigh=cm.stateNswHsw==='high',high=cm.stateMnwMhw==='high';
     const m=(v/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
-    let txt=`Rhein in Köln: ${m} m, ${trend}`;
-    if(veryHigh)txt+=' · Hochwasser: Uferwege sind wahrscheinlich teilweise überflutet.';
-    else if(high)txt+=' · Erhöhter Wasserstand: Wege direkt am Ufer können stellenweise unter Wasser stehen.';
-    else txt+=cm.stateMnwMhw==='low'?' · Niedrigwasser':' · normaler Wasserstand';
+    let txt=t('rhein',{m,trend});
+    if(veryHigh)txt+=t('rheinVeryHigh');
+    else if(high)txt+=t('rheinHigh');
+    else txt+=t(cm.stateMnwMhw==='low'?'rheinLow':'rheinNormal');
     el.textContent=txt;el.classList.toggle('warn',high||veryHigh);el.hidden=false;
-  }catch(e){el.textContent='Rheinpegel gerade nicht abrufbar.';el.classList.remove('warn');el.hidden=false}
+  }catch(e){el.textContent=t('rheinErr');el.classList.remove('warn');el.hidden=false}
 }
 $('#opt-rhein').checked=!!S.rhein;
 $('#opt-rhein').addEventListener('change',e=>{S.rhein=e.target.checked;persist();loadRhein()});
@@ -451,12 +536,12 @@ const CPAGE=f=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f.r
 const getJson=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()};
 async function photoFor(g){
   const out={};let wp=g.wp;
-  if(g.img&&/^https:\/\/\S+\.(jpe?g|png|webp)$/i.test(g.img))Object.assign(out,{src:g.img,cap:'Foto aus OpenStreetMap',href:g.img});
-  else if(g.cm&&/^File:/i.test(g.cm))Object.assign(out,{src:FP(g.cm),cap:'Foto: Wikimedia Commons',href:CPAGE(g.cm)});
+  if(g.img&&/^https:\/\/\S+\.(jpe?g|png|webp)$/i.test(g.img))Object.assign(out,{src:g.img,capK:'capOsm',href:g.img});
+  else if(g.cm&&/^File:/i.test(g.cm))Object.assign(out,{src:FP(g.cm),capK:'capCommons',href:CPAGE(g.cm)});
   if(g.wd&&/^Q\d+$/.test(g.wd)){
     try{const j=await getJson(`https://www.wikidata.org/wiki/Special:EntityData/${g.wd}.json`);const e=Object.values(j.entities)[0]||{};
       const p18=e.claims&&e.claims.P18&&e.claims.P18[0].mainsnak.datavalue&&e.claims.P18[0].mainsnak.datavalue.value;
-      if(!out.src&&p18)Object.assign(out,{src:FP(p18),cap:'Foto: Wikimedia Commons',href:CPAGE(p18)});
+      if(!out.src&&p18)Object.assign(out,{src:FP(p18),capK:'capCommons',href:CPAGE(p18)});
       if(!wp&&e.sitelinks&&e.sitelinks.dewiki)wp='de:'+e.sitelinks.dewiki.title;
     }catch(e){}
   }
@@ -465,13 +550,13 @@ async function photoFor(g){
     try{const j=await getJson(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g,'_'))}`);
       if(j.extract)out.extract=j.extract.length>260?j.extract.slice(0,j.extract.lastIndexOf(' ',250))+' …':j.extract;
       out.wiki=j.content_urls&&j.content_urls.mobile&&j.content_urls.mobile.page;
-      if(!out.src&&j.thumbnail)Object.assign(out,{src:j.thumbnail.source,cap:'Foto: Wikipedia',href:out.wiki});
+      if(!out.src&&j.thumbnail)Object.assign(out,{src:j.thumbnail.source,capK:'capWiki',href:out.wiki});
     }catch(e){}
   }
   if(!out.src){
     try{const j=await getJson(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=geosearch&ggscoord=${g.ll[0]}%7C${g.ll[1]}&ggsradius=150&ggslimit=10&ggsnamespace=6&prop=imageinfo&iiprop=url%7Cmime&iiurlwidth=480`);
       const pages=Object.values((j.query&&j.query.pages)||{}).filter(p=>p.imageinfo&&/jpeg|png|webp/.test(p.imageinfo[0].mime)).sort((a,b)=>a.index-b.index);
-      if(pages.length){const ii=pages[0].imageinfo[0];Object.assign(out,{src:ii.thumburl||ii.url,cap:'Foto aus der Nähe (Wikimedia Commons)',href:ii.descriptionurl})}
+      if(pages.length){const ii=pages[0].imageinfo[0];Object.assign(out,{src:ii.thumburl||ii.url,capK:'capNear',href:ii.descriptionurl})}
     }catch(e){}
   }
   return out;
@@ -484,8 +569,8 @@ async function renderPhoto(){
   const g=cur.goal,key='ph:'+g.id;
   let info=photoCache[key];
   if(!info){info=await photoFor(g);if(tok!==photoToken)return;photoCache[key]=info;save('zr-photos',trimPhotos())}
-  if(info.src){const img=$('#r-img');img.alt=g.name;img.onerror=()=>{fig.hidden=true};img.src=info.src;
-    $('#r-cap').innerHTML=info.href?`<a href="${esc(info.href)}" target="_blank" rel="noopener">${esc(info.cap)}</a>`:esc(info.cap);fig.hidden=false}
+  if(info.src){const img=$('#r-img'),cap=info.capK?t(info.capK):(info.cap||'');img.alt=goalName(g);img.onerror=()=>{fig.hidden=true};img.src=info.src;
+    $('#r-cap').innerHTML=info.href?`<a href="${esc(info.href)}" target="_blank" rel="noopener">${esc(cap)}</a>`:esc(cap);fig.hidden=false}
   if(info.extract){ex.innerHTML=esc(info.extract)+(info.wiki?` <a href="${esc(info.wiki)}" target="_blank" rel="noopener">Wikipedia</a>`:'');ex.hidden=false}
 }
 let photoCache=load('zr-photos',{});
@@ -495,22 +580,27 @@ function trimPhotos(){const k=Object.keys(photoCache);if(k.length>150)k.slice(0,
 function renderVisited(){
   const v=Object.entries(S.visited).sort((a,b)=>b[1].at-a[1].at);
   $('#vcount').textContent=v.length;
-  $('#visited').innerHTML=v.length?v.map(([id,x])=>`<li><span class="t">${esc(x.name)}<small>${esc(x.cat)} · ${new Date(x.at).toLocaleDateString('de-DE')}</small></span><button data-id="${esc(id)}" aria-label="Aus Liste entfernen">✕</button></li>`).join(''):'<li class="mute">Noch nichts besucht.</li>';
+  $('#visited').innerHTML=v.length?v.map(([id,x])=>`<li><span class="t">${esc(x.name||(x.ck?t('fb_'+x.ck):''))}<small>${esc(x.ck?t('cat_'+x.ck):(x.cat||''))} · ${new Date(x.at).toLocaleDateString('de-DE')}</small></span><button data-id="${esc(id)}" aria-label="${esc(t('removeItem'))}">✕</button></li>`).join(''):`<li class="mute">${esc(t('visitedNone'))}</li>`;
 }
-$('#visit').addEventListener('click',()=>{if(!cur||!cur.goal.id)return;S.visited[cur.goal.id]={name:cur.goal.name,cat:cur.goal.cat,at:Date.now()};persist();renderVisited();draw(false)});
+$('#visit').addEventListener('click',()=>{if(!cur||!cur.goal.id)return;S.visited[cur.goal.id]={name:cur.goal.name,ck:cur.goal.ck,cat:goalCat(cur.goal),at:Date.now()};persist();renderVisited();draw(false)});
 $('#visited').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;delete S.visited[b.dataset.id];persist();renderVisited();draw(false)});
 renderVisited();
 
 /* ---------- GPX ---------- */
 $('#gpx').addEventListener('click',()=>{
   if(!cur)return;
-  const name=`Zufallsrunde ${cur.goal.name}`;
+  const name=`${t('appName')} ${goalName(cur.goal)}`;
   const pts=cur.line.map(p=>`<trkpt lat="${p[0].toFixed(6)}" lon="${p[1].toFixed(6)}"/>`).join('');
   const gpx=`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Zufallsrunde" xmlns="http://www.topografix.com/GPX/1/1"><wpt lat="${cur.goal.ll[0].toFixed(6)}" lon="${cur.goal.ll[1].toFixed(6)}"><name>${esc(cur.goal.name)}</name></wpt><trk><name>${esc(name)}</name><trkseg>${pts}</trkseg></trk></gpx>`;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gpx],{type:'application/gpx+xml'}));
   a.download=`zufallsrunde-${new Date().toLocaleDateString('de-DE').replace(/\./g,'-')}.gpx`;document.body.append(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
 });
+
+/* ---------- Sprache umschalten ---------- */
+$('#langs').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===S.lang)return;
+  S.lang=b.dataset.lang;persist();applyLang();updateWhere();liveLabel();renderControls();renderWx();loadRhein();renderVisited();
+  if(cur)draw(false);setStatus('')});
 
 /* letzte Runde wiederherstellen */
 if(S.last&&S.last.line){cur=S.last;draw(true)}
