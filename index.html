@@ -18,6 +18,19 @@ h1,h2,.big{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-
 #panel{overflow-y:auto;padding:20px max(16px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;border-right:1px solid var(--line)}
 #map{height:100%;background:#dfe6ee}
 #grip{display:none}
+.btnlink{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;text-decoration:none;flex:1 1 auto}
+/* Navigation: Leiste über der Karte */
+#nav{position:fixed;z-index:1000;top:0;left:400px;right:0;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--blue);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#nav[hidden]{display:none}
+.nav-main{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+#nav-arrow{width:64px;height:64px;flex:none;color:var(--sun);transition:transform .3s}
+#nav-dist{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:34px;line-height:1}
+#nav-text{font-size:18px;font-weight:600;line-height:1.25}
+#nav .pri{background:var(--sun);color:#0f1a2e}
+#nav .sec{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+#nav .small{color:#cfdcf5;margin:6px 0 0;font-size:13px}
+@media(max-width:760px){#nav{left:0}}
+@media(prefers-reduced-motion:reduce){#nav-arrow{transition:none}}
 @media(max-width:760px){
  body{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--mapH,40%) auto minmax(0,1fr)}
  #map{grid-row:1}#panel{grid-row:3;border-right:0;padding-top:10px}
@@ -86,6 +99,17 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 </head>
 <body>
 <div id="map" data-ta="aria-label:mapLabel" aria-label="Karte"></div>
+<div id="nav" hidden aria-live="polite">
+<div class="nav-main">
+<svg id="nav-arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 41 25H30v20H18V25H7Z" fill="currentColor"/></svg>
+<div><div id="nav-dist"></div><div id="nav-text"></div></div>
+</div>
+<div class="row">
+<button class="sec" id="nav-voice" aria-pressed="true"></button>
+<button class="pri" id="nav-end" data-t="navEnd">Beenden</button>
+</div>
+<p class="small" data-t="navAwake">Das Display bleibt an, solange die Navigation läuft.</p>
+</div>
 <div id="grip" role="separator" aria-orientation="horizontal" tabindex="0" data-ta="aria-label:gripLabel" aria-label="Kartengröße ändern"><span></span></div>
 <aside id="panel">
 <header><h1 data-t="appName">Zufallsrunde</h1><span class="mute" id="where"></span></header>
@@ -122,6 +146,10 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 <div><b id="r-km"></b><span data-t="km">Kilometer</span></div>
 <div><b id="r-min"></b><span data-t="minApprox">Minuten ca.</span></div>
 <div><b id="r-goal"></b><span data-t="toGoal">bis zum Ziel</span></div>
+</div>
+<div class="row" style="margin-bottom:8px">
+<button class="pri" id="navgo" data-t="navStart">Navigation starten</button>
+<a class="sec btnlink" id="gmaps" target="_blank" rel="noopener" data-t="navGmaps">In Google Maps navigieren</a>
 </div>
 <div class="row">
 <button class="sec" id="again" data-t="again">Andere Runde</button>
@@ -206,7 +234,13 @@ de:{
  rhein:'Rhein in Köln: {m} m, {trend}',up:'steigend',down:'fallend',same:'gleichbleibend',
  rheinVeryHigh:' · Hochwasser: Uferwege sind wahrscheinlich teilweise überflutet.',rheinHigh:' · Erhöhter Wasserstand: Wege direkt am Ufer können stellenweise unter Wasser stehen.',
  rheinLow:' · Niedrigwasser',rheinNormal:' · normaler Wasserstand',rheinErr:'Rheinpegel gerade nicht abrufbar.',
- capOsm:'Foto aus OpenStreetMap',capCommons:'Foto: Wikimedia Commons',capWiki:'Foto: Wikipedia',capNear:'Foto aus der Nähe (Wikimedia Commons)'
+ capOsm:'Foto aus OpenStreetMap',capCommons:'Foto: Wikimedia Commons',capWiki:'Foto: Wikipedia',capNear:'Foto aus der Nähe (Wikimedia Commons)',
+ navStart:'Navigation starten',navGmaps:'In Google Maps navigieren',navEnd:'Beenden',voiceOn:'🔊 Ansage an',voiceOff:'🔇 Ansage aus',
+ navOld:'Für die Navigation diese Runde bitte einmal neu planen.',navWait:'Warte auf GPS …',navAwake:'Das Display bleibt an, solange die Navigation läuft.',
+ navIn:'In {d} Metern',navNow:'Jetzt',navGo:'Navigation läuft. Los geht’s!',navTurn:'{dir} abbiegen',navRound:'im Kreisverkehr die {n}. Ausfahrt nehmen',navUturn:'wenden',
+ navStraight:'Geradeaus weiter',navAtGoal:'Ziel erreicht: {n}. Jetzt geht es auf anderem Weg zurück.',navHalf:'Halbzeit! Jetzt geht es zurück.',navHome:'Zurück am Start. Schöne Runde!',
+ navGoalShort:'Ziel',navHomeShort:'Start',navOff:'Ihr seid von der Route abgekommen. Ich rechne neu.',navThen:'dann {dir}',
+ dirw:{left:'links','right':'rechts','slight left':'leicht links','slight right':'leicht rechts','sharp left':'scharf links','sharp right':'scharf rechts',straight:'geradeaus',uturn:'wenden'}
 },
 ksh:{
  appName:'Zofallsrund',mapLabel:'Kaat',gripLabel:'Kaat jrößer oder kleiner trecke',modeLabel:'Wie ehr ungerwähs sid',btnFoot:'Zo Foß',btnBike:'Met dem Rad',
@@ -238,7 +272,13 @@ ksh:{
  rhein:'Dr Rhing en Kölle: {m} m, {trend}',up:'steich',down:'fällt',same:'bliev jlich',
  rheinVeryHigh:' · Huhwasser: De Wääch am Ufer stonn wahrscheinlich deils unger Wasser.',rheinHigh:' · Dä Rhing es jet höher: Wääch direk am Ufer künnte stellewies nass sin.',
  rheinLow:' · winnich Wasser',rheinNormal:' · normale Wasserstand',rheinErr:'Rheinpegel jrad nit ze krije.',
- capOsm:'Foto us OpenStreetMap',capCommons:'Foto: Wikimedia Commons',capWiki:'Foto: Wikipedia',capNear:'Foto us dr Nöh (Wikimedia Commons)'
+ capOsm:'Foto us OpenStreetMap',capCommons:'Foto: Wikimedia Commons',capWiki:'Foto: Wikipedia',capNear:'Foto us dr Nöh (Wikimedia Commons)',
+ navStart:'Navi aanmaache',navGmaps:'En Google Maps navijeere',navEnd:'Ophüre',voiceOn:'🔊 Aansage aan',voiceOff:'🔇 Aansage us',
+ navOld:'För et Navi de Rund bitte eimol neu plane.',navWait:'Waade op GPS …',navAwake:'Dä Bildschirm bliev aan, solang et Navi läuf.',
+ navIn:'En {d} Meter',navNow:'Jetz',navGo:'Et Navi läuf. Loss jonn!',navTurn:'{dir} afbeeje',navRound:'em Kreisverkehr de {n}. Usfahrt nemme',navUturn:'ömdriehe',
+ navStraight:'Jradus wigger',navAtGoal:'Ehr sid am Ziel: {n}. Jetz jeiht et op nem andere Wääch zeröck.',navHalf:'Halv Zigg! Jetz jeiht et zeröck.',navHome:'Widder am Start. Dat wor en schön Rund!',
+ navGoalShort:'Ziel',navHomeShort:'Start',navOff:'Ehr sid vum Wääch avjekumme. Ich rechne neu.',navThen:'dann {dir}',
+ dirw:{left:'links','right':'räächs','slight left':'e bessche links','slight right':'e bessche räächs','sharp left':'schärp links','sharp right':'schärp räächs',straight:'jradus',uturn:'ömdriehe'}
 }};
 const t=(k,v={})=>{const s=(T[S.lang]&&T[S.lang][k])??T.de[k]??k;return typeof s==='string'?s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??''):s};
 function applyLang(){
@@ -415,11 +455,14 @@ function choose(pois,r,exclude){
 async function route(pts){
   const coords=pts.map(p=>`${p[1].toFixed(6)},${p[0].toFixed(6)}`).join(';');
   const ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);
-  const r=await fetch(`${OSRM}/${MODES[S.mode].profile}/route/v1/driving/${coords}?overview=full&geometries=geojson&continue_straight=true`,{signal:ac.signal})
+  const r=await fetch(`${OSRM}/${MODES[S.mode].profile}/route/v1/driving/${coords}?overview=full&geometries=geojson&continue_straight=true&steps=true`,{signal:ac.signal})
     .catch(()=>{throw new Error(t('routeDown'))}).finally(()=>clearTimeout(to));
   if(!r.ok)throw new Error('Routing '+r.status);
   const j=await r.json();if(j.code!=='Ok'||!j.routes.length)throw new Error(t('noRoute'));
-  return {dist:j.routes[0].distance,line:j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]])};
+  const rt=j.routes[0];
+  return {dist:rt.distance,line:rt.geometry.coordinates.map(c=>[c[1],c[0]]),
+    // Abbiegehinweise je Teilstück (Start→Ziel, Ziel→Umweg, Umweg→Start) für die Navigation
+    legs:(rt.legs||[]).map(l=>(l.steps||[]).map(s=>({ll:[+s.maneuver.location[1].toFixed(6),+s.maneuver.location[0].toFixed(6)],type:s.maneuver.type,mod:s.maneuver.modifier||'',exit:s.maneuver.exit||0,name:s.name||''})))};
 }
 function loopVia(start,goal,scale){
   const d=dist(start,goal),b=bearing(start,goal);
@@ -428,7 +471,7 @@ function loopVia(start,goal,scale){
 
 let cur=null,busy=false;
 async function plan(keepGoal){
-  if(busy)return;busy=true;$('#go').disabled=true;
+  if(busy)return;stopNav();busy=true;$('#go').disabled=true;
   const start=S.start||DEFAULT_START;
   const minutes=S.min[S.mode],mpm=MODES[S.mode].mpm,want=minutes*mpm,r=want/2/1.35;
   let note='';
@@ -446,15 +489,16 @@ async function plan(keepGoal){
     let best=null,scale=1;
     for(let i=0;i<3;i++){
       const g=goal.id?goal.ll:dest(start,bearing(start,goal.ll),dist(start,goal.ll)*scale);
-      const rt=await route([start,g,loopVia(start,g,goal.id?1:1),start]);
+      const via=loopVia(start,g,1);
+      const rt=await route([start,g,via,start]);
       const off=Math.abs(rt.dist-want)/want;
-      if(!best||off<best.off)best={...rt,off,g};
+      if(!best||off<best.off)best={...rt,off,g,via};
       if(off<.2)break;
       if(goal.id){if(rt.dist<want)continue;break}   // mit Ziel: nur Rückweg variieren
       scale*=Math.sqrt(want/rt.dist);
     }
     if(!goal.id)goal.ll=best.g;
-    cur={goal,start,dist:best.dist,line:best.line,mode:S.mode,minutes};
+    cur={goal,start,dist:best.dist,line:best.line,mode:S.mode,minutes,legs:best.legs,wps:[start,best.g,best.via,start],roles:['goal','via','home']};
     S.last=cur;persist();
     draw(true);setStatus(note,false,!!note);
   }catch(e){setStatus(t('failed',{m:e.message}),true)}
@@ -481,6 +525,10 @@ function draw(fit){
   $('#r-goal').textContent=fmtM(dist(cur.start,cur.goal.ll));
   $('#visit').disabled=!cur.goal.id||!!S.visited[cur.goal.id];
   $('#visit').textContent=t(cur.goal.id&&S.visited[cur.goal.id]?'visited':'visit');
+  // Übergabe an Google Maps: Ziel und Umweg-Punkt als Zwischenstopps, zurück zum Start
+  const f=p=>p[0].toFixed(6)+','+p[1].toFixed(6);
+  const wp=cur.wps?[cur.wps[1],cur.wps[2]]:[cur.goal.ll];
+  $('#gmaps').href=`https://www.google.com/maps/dir/?api=1&destination=${f(cur.start)}&waypoints=${wp.map(f).join('%7C')}&travelmode=${cur.mode==='bike'?'bicycling':'walking'}&dir_action=navigate`;
   renderWind();renderPhoto();
 }
 $('#go').addEventListener('click',()=>plan(false));
@@ -604,6 +652,135 @@ $('#gpx').addEventListener('click',()=>{
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
 });
 
+/* ---------- Navigation mit Pfeil und Sprachansage ---------- */
+const ANG={straight:0,'slight right':45,right:90,'sharp right':135,uturn:180,'slight left':-45,left:-90,'sharp left':-135};
+const TURNISH=/^(left|right|sharp left|sharp right|slight left|slight right|uturn)$/;
+let nav=null;
+if(S.voice===undefined)S.voice=true;
+// Nur Manöver, bei denen man wirklich etwas tun muss; der Umweg-Punkt bleibt stumm
+function buildNav(legs,roles){
+  const out=[];
+  legs.forEach((steps,li)=>steps.forEach(s=>{
+    const role=roles[li],x={...s,leg:li,role};
+    if(s.type==='depart'){if(li===0)out.push({...x,kind:'depart'});return}
+    if(s.type==='arrive'){if(role!=='via')out.push({...x,kind:'arrive'});return}
+    if(/^(roundabout|rotary|roundabout turn)$/.test(s.type)){out.push({...x,kind:'round'});return}
+    if(/^exit /.test(s.type))return;
+    if(/^(turn|end of road|fork|merge|on ramp|off ramp)$/.test(s.type)){if(s.mod&&s.mod!=='straight')out.push({...x,kind:'turn'});return}
+    if((s.type==='new name'||s.type==='continue')&&TURNISH.test(s.mod)&&!/^slight/.test(s.mod))out.push({...x,kind:'turn'});
+  }));
+  // Wenden direkt nach dem Ziel ist überflüssig: „Jetzt geht es zurück“ sagt das schon
+  return out.filter((s,i)=>!(s.mod==='uturn'&&i>0&&out[i-1].kind==='arrive'&&dist(s.ll,out[i-1].ll)<60));
+}
+function core(s){
+  if(!s)return t('navStraight');
+  if(s.kind==='arrive')return s.role==='goal'?(cur.goal.id?t('navAtGoal',{n:goalName(cur.goal)}):t('navHalf')):t('navHome');
+  if(s.kind==='depart')return t('navGo');
+  const nm=s.name?': '+s.name:'';
+  if(s.kind==='round')return t('navRound',{n:s.exit||1})+nm;
+  if(s.mod==='uturn')return t('navUturn')+nm;
+  return t('navTurn',{dir:(t('dirw')[s.mod]||s.mod)})+nm;
+}
+const cap1=x=>x.charAt(0).toUpperCase()+x.slice(1);
+function instr(s,d){return s.kind==='arrive'||s.kind==='depart'?core(s):(d?t('navIn',{d}):t('navNow'))+' '+core(s)}
+function say(text){
+  if(window.__nav)window.__nav.spoken.push(text);
+  if(!S.voice||!('speechSynthesis' in window))return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';
+    const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}
+}
+const TH=()=>cur&&cur.mode==='bike'?{pre:150,now:35,off:70}:{pre:60,now:20,off:45};
+function distToLine(p,line){
+  const kx=111320*Math.cos(rad(p[0])),ky=110540;let best=Infinity;
+  for(let i=1;i<line.length;i++){
+    const ax=(line[i-1][1]-p[1])*kx,ay=(line[i-1][0]-p[0])*ky,bx=(line[i][1]-p[1])*kx,by=(line[i][0]-p[0])*ky;
+    const dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy;let u=l2?-(ax*dx+ay*dy)/l2:0;u=Math.max(0,Math.min(1,u));
+    const d=Math.hypot(ax+u*dx,ay+u*dy);if(d<best)best=d;
+  }
+  return best;
+}
+function showMe(ll){
+  if(!meMk)meMk=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]}),interactive:false}).addTo(map);
+  else meMk.setLatLng(ll);
+}
+function renderNav(ll){
+  if(!nav)return;
+  const s=nav.steps[nav.idx];
+  $('#nav-arrow').style.transform=`rotate(${s&&s.kind!=='arrive'?(ANG[s.mod]||0):0}deg)`;
+  $('#nav-text').textContent=s?cap1(core(s)):t('navStraight');
+  $('#nav-dist').textContent=!ll?t('navWait'):s?fmtM(dist(ll,s.ll)):'';
+  const v=$('#nav-voice');v.textContent=t(S.voice?'voiceOn':'voiceOff');v.setAttribute('aria-pressed',S.voice);
+}
+async function keepAwake(){try{if(nav&&'wakeLock' in navigator&&document.visibilityState==='visible')nav.lock=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(nav&&document.visibilityState==='visible')keepAwake()});
+function startNav(){
+  if(!cur||!cur.legs||!cur.wps){setStatus(t('navOld'),false,true);return}
+  if(!navigator.geolocation){setStatus(t('geoUnsupported'),true);return}
+  stopNav();
+  const steps=buildNav(cur.legs,cur.roles);
+  nav={steps,idx:steps[0]&&steps[0].kind==='depart'?1:0,off:0,rr:0};
+  $('#nav').hidden=false;
+  if(innerWidth<=760){document.documentElement.style.setProperty('--mapH','62%');setTimeout(()=>map.invalidateSize(),60)}
+  say(t('navGo'));renderNav(null);keepAwake();
+  nav.watch=navigator.geolocation.watchPosition(p=>onPos([p.coords.latitude,p.coords.longitude],p.coords.accuracy),
+    e=>setStatus(t(e.code===1?'geoDenied':'geoNotFound'),true),{enableHighAccuracy:true,maximumAge:2000});
+}
+function stopNav(){
+  if(!nav)return;
+  if(nav.watch!=null)navigator.geolocation.clearWatch(nav.watch);
+  try{nav.lock&&nav.lock.release()}catch(e){}
+  nav=null;$('#nav').hidden=true;
+  try{speechSynthesis.cancel()}catch(e){}
+  document.documentElement.style.setProperty('--mapH',(S.mapH||40)+'%');setTimeout(()=>map.invalidateSize(),60);
+}
+function onPos(ll,acc){
+  if(!nav)return;
+  showMe(ll);map.panTo(ll);
+  const th=TH();
+  // Falls ein späteres Manöver schon näher ist (Abkürzung, GPS-Sprung), dorthin springen
+  // (aber nie über die Ziel-Ansage hinweg)
+  for(let k=nav.idx+1;k<Math.min(nav.idx+4,nav.steps.length);k++){
+    if(dist(ll,nav.steps[k].ll)<th.now){
+      const arr=nav.steps.slice(nav.idx,k).findIndex(x=>x.kind==='arrive');
+      nav.idx=arr>=0?nav.idx+arr:k;break;
+    }
+  }
+  const s=nav.steps[nav.idx];
+  if(s){
+    const d=dist(ll,s.ll);
+    if(d<th.now){
+      let txt=instr(s,0);
+      // Kurz danach schon das nächste Abbiegen? Dann gleich mit ansagen.
+      const n2=nav.steps[nav.idx+1];
+      if(s.kind==='turn'&&n2&&n2.kind==='turn'&&dist(s.ll,n2.ll)<th.pre*.6){txt+=', '+t('navThen',{dir:t('dirw')[n2.mod]||n2.mod});n2.pre=1}
+      say(txt);nav.idx++;
+      if(s.kind==='arrive'&&s.role==='home'){renderNav(ll);const n=nav;setTimeout(()=>{if(nav===n)stopNav()},5000);return}
+    }else if(d<th.pre&&!s.pre&&s.kind!=='arrive'){s.pre=1;say(instr(s,Math.max(10,Math.round(d/10)*10)))}
+  }
+  // Abseits der Route? Nach drei Messungen neu berechnen (höchstens alle 30 s)
+  if((acc||0)<50&&distToLine(ll,cur.line)>th.off){if(++nav.off>=3&&Date.now()-nav.rr>30000){nav.rr=Date.now();nav.off=0;reroute(ll)}}
+  else nav.off=0;
+  renderNav(ll);
+}
+async function reroute(ll){
+  const s=nav.steps[nav.idx],leg=s?s.leg:cur.roles.length-1;
+  const rest=cur.wps.slice(leg+1),roles=cur.roles.slice(leg);
+  if(!rest.length)return;
+  say(t('navOff'));
+  try{
+    const rt=await route([ll,...rest]);if(!nav)return;
+    cur.line=rt.line;cur.legs=rt.legs;cur.wps=[ll,...rest];cur.roles=roles;persist();
+    if(routeLn)routeLn.setLatLngs(cur.line);
+    const steps=buildNav(rt.legs,roles);
+    nav.steps=steps;nav.idx=steps[0]&&steps[0].kind==='depart'?1:0;
+  }catch(e){}
+}
+$('#navgo').addEventListener('click',startNav);
+$('#nav-end').addEventListener('click',stopNav);
+$('#nav-voice').addEventListener('click',()=>{S.voice=!S.voice;persist();if(!S.voice)try{speechSynthesis.cancel()}catch(e){}renderNav(meMk?[meMk.getLatLng().lat,meMk.getLatLng().lng]:null)});
+// Nur für Tests am Laptop (localhost): Positionen simulieren
+if(location.hostname==='localhost')window.__nav={spoken:[],pos:(a,b)=>onPos([a,b],5),line:()=>cur&&cur.line,start:()=>{startNav();if(nav&&nav.watch!=null){navigator.geolocation.clearWatch(nav.watch);nav.watch=null}},state:()=>nav&&{idx:nav.idx,n:nav.steps.length,steps:nav.steps.map(s=>s.kind+':'+s.mod+':'+s.name)}};
+
 /* ---------- Kartengröße am Handy (Ziehgriff) ---------- */
 {
   const grip=$('#grip'),root=document.documentElement;
@@ -626,7 +803,7 @@ $('#gpx').addEventListener('click',()=>{
 /* ---------- Sprache umschalten ---------- */
 $('#langs').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===S.lang)return;
   S.lang=b.dataset.lang;persist();applyLang();updateWhere();liveLabel();renderControls();renderWx();loadRhein();renderVisited();
-  if(cur)draw(false);setStatus('')});
+  if(cur)draw(false);if(nav)renderNav(meMk?[meMk.getLatLng().lat,meMk.getLatLng().lng]:null);setStatus('')});
 
 /* letzte Runde wiederherstellen */
 if(S.last&&S.last.line){cur=S.last;draw(true)}
