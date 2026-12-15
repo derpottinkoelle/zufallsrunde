@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zufallsrunde">
+<meta name="theme-color" content="#1f4e9c">
+<title>Zufallsrunde</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0d1422);--card:light-dark(#fff,#16203a);--ink:light-dark(#0f1a2e,#e9eef8);--mute:light-dark(#55627a,#9aa7c0);--line:light-dark(#dde3ee,#26324f);--blue:#1f4e9c;--sun:#ffd23f;--route:#e4572e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;display:grid;grid-template-columns:400px minmax(0,1fr);overflow:hidden}
+h1,h2,.big{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-height:1.05;margin:0}
+#panel{overflow-y:auto;padding:20px max(16px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;border-right:1px solid var(--line)}
+#map{height:100%;background:#dfe6ee}
+@media(max-width:760px){
+ body{grid-template-columns:minmax(0,1fr);grid-template-rows:52% minmax(0,1fr)}
+ #map{grid-row:1}#panel{grid-row:2;border-right:0;border-top:1px solid var(--line);padding-top:14px}
+}
+header{order:-3}#wx,#rhein{order:-2}
+#rhein{font-size:14px;color:var(--mute);margin:-8px 2px 0}
+#rhein.warn{color:var(--ink);font-weight:600;background:var(--card);border:1px solid #e4572e;border-radius:10px;padding:8px 12px;margin:0}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--blue)}#go,#status,#result{order:-1}
+#wx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:15px}
+#wx .ic{font-size:30px;line-height:1}
+#wx b{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:24px}
+#wx.warn{border-color:#e4572e;box-shadow:inset 4px 0 0 #e4572e}
+#wx small{display:block;color:var(--mute);font-size:13px}
+figure{margin:0 0 12px;border-radius:10px;overflow:hidden;background:var(--line)}
+figure img{display:block;width:100%;height:190px;object-fit:cover}
+figcaption{font-size:13px;padding:6px 10px;color:var(--mute);background:var(--card)}
+figcaption a{color:inherit}
+#r-extract{font-size:15px;margin:0 0 12px}
+#r-wind{font-size:15px;margin:0 0 12px;font-weight:600}
+#status:empty{display:none}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+h1{font-size:32px;color:var(--blue)}
+@media(prefers-color-scheme:dark){h1{color:#8fb3f5}}
+h2{font-size:20px;margin-bottom:8px}
+.mute{color:var(--mute);font-size:14px;margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid transparent;cursor:pointer;background:transparent;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-color:var(--line);background:var(--card);font-weight:500;padding:0 12px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pri{background:var(--blue);color:#fff;flex:1 1 auto}
+.sec{border-color:var(--line);background:var(--card)}
+.go{background:var(--sun);color:#0f1a2e;font-size:18px;min-height:54px;width:100%}
+input[type=number]{width:5em;font:inherit;font-size:16px;min-height:44px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+#result .big{font-size:28px;margin:6px 0}
+.tag{display:inline-block;background:var(--sun);color:#0f1a2e;font-weight:600;border-radius:999px;padding:2px 10px;font-size:13px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 12px}
+.stats b{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:26px;display:block;line-height:1}
+.stats span{color:var(--mute);font-size:13px}
+#status{min-height:1.5em;font-size:15px}
+#status.err{color:#c0392b;font-weight:600}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+li:last-child{border-bottom:0}
+li .t{flex:1}li small{display:block;color:var(--mute);font-size:13px}
+li button{min-height:36px;padding:0 10px;border-color:var(--line)}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+.pin{width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.pin.start{background:var(--blue)}
+.pin.goal{background:var(--sun);width:28px;height:28px}
+.me{width:18px;height:18px;border-radius:50%;background:#2f80ed;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,128,237,.25)}
+#map.picking{cursor:crosshair}
+.hint{background:var(--sun);color:#0f1a2e;border-radius:10px;padding:8px 12px;font-weight:600}
+</style>
+</head>
+<body>
+<div id="map" aria-label="Karte"></div>
+<aside id="panel">
+<header><h1>Zufallsrunde</h1><span class="mute" id="where"></span></header>
+<div id="wx" hidden aria-live="polite"></div>
+<p id="rhein" hidden></p>
+
+<div class="seg" role="group" aria-label="Fortbewegung">
+<button id="m-foot" data-mode="foot">Zu Fuß</button>
+<button id="m-bike" data-mode="bike">Mit dem Rad</button>
+</div>
+
+<div>
+<h2>Wie viel Zeit habt ihr?</h2>
+<div class="chips" id="durs"></div>
+<div class="row" style="margin-top:8px"><label for="min">Eigene Zeit</label><input type="number" id="min" min="10" max="300" step="5" inputmode="numeric"><span class="mute">Minuten</span></div>
+</div>
+
+<div>
+<h2>Was darf das Ziel sein?</h2>
+<div class="chips" id="cats"></div>
+<p class="mute" style="margin-top:6px">Ohne Auswahl gibt es eine reine Zufallsrunde ohne Ziel.</p>
+</div>
+
+<button class="go" id="go">Ziel ziehen und Runde planen</button>
+<div id="status" aria-live="polite"></div>
+
+<div class="card" id="result" hidden>
+<span class="tag" id="r-cat"></span>
+<div class="big" id="r-name"></div>
+<figure id="r-photo" hidden><img id="r-img" alt=""><figcaption id="r-cap"></figcaption></figure>
+<p id="r-extract" hidden></p>
+<p id="r-wind" hidden></p>
+<div class="stats">
+<div><b id="r-km"></b><span>Kilometer</span></div>
+<div><b id="r-min"></b><span>Minuten ca.</span></div>
+<div><b id="r-goal"></b><span>bis zum Ziel</span></div>
+</div>
+<div class="row">
+<button class="sec" id="again">Andere Runde</button>
+<button class="sec" id="other">Anderes Ziel</button>
+</div>
+<div class="row" style="margin-top:8px">
+<button class="sec" id="visit">Ziel besucht ✓</button>
+<button class="sec" id="gpx">GPX speichern</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Start und Standort</h2>
+<div class="row">
+<button class="sec" id="pick">Start auf Karte setzen</button>
+<button class="sec" id="here">Mein Standort als Start</button>
+</div>
+<div class="row" style="margin-top:8px">
+<button class="sec" id="live" aria-pressed="false">Live-Standort anzeigen</button>
+</div>
+<p class="mute" style="margin-top:8px">Der Startpunkt bleibt nur auf diesem Gerät gespeichert. Zum Suchen von Zielen und Wegen wird er an OpenStreetMap-Dienste geschickt.</p>
+</div>
+
+<div class="card">
+<h2>Zusatzinfos</h2>
+<label class="check"><input type="checkbox" id="opt-rhein"> Rheinpegel Köln anzeigen</label>
+<p class="mute">Aktueller Wasserstand mit Hinweis, falls Uferwege überflutet sein könnten. Quelle: PEGELONLINE (WSV).</p>
+</div>
+
+<details class="card">
+<summary>Schon besucht (<span id="vcount">0</span>)</summary>
+<p class="mute">Besuchte Ziele werden nicht mehr gezogen.</p>
+<ul id="visited"></ul>
+</details>
+
+<p class="mute">Karte und Ziele © OpenStreetMap-Mitwirkende · Routen: FOSSGIS-Routingdienst (OSRM)</p>
+</aside>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+{
+/* ---------- Grundlagen ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+const DEFAULT_START=[50.9375,6.9603]; // Köln-Mitte; eigener Start wird nur im Gerät gespeichert
+const MODES={
+  foot:{n:'Zu Fuß',mpm:80,profile:'routed-foot',durs:[15,30,45,60,90]},   // ~4,8 km/h
+  bike:{n:'Rad',mpm:250,profile:'routed-bike',durs:[30,45,60,90,120]}     // ~15 km/h
+};
+const CATS={
+  park:{n:'Park & Grün',fb:'Grünfläche',q:['nwr["leisure"~"^(park|garden|nature_reserve)$"]'],t:x=>/^(park|garden|nature_reserve)$/.test(x.leisure)},
+  play:{n:'Spielplatz',fb:'Spielplatz',footOnly:1,q:['nwr["leisure"="playground"]'],t:x=>x.leisure==='playground'},
+  bench:{n:'Bank',fb:'Bank',footOnly:1,q:['node["amenity"="bench"]'],t:x=>x.amenity==='bench'},
+  sight:{n:'Aussicht & Geschichte',fb:'Sehenswertes',q:['node["tourism"="viewpoint"]','nwr["historic"]["historic"!="boundary_stone"]["memorial"!="stolperstein"]','nwr["tourism"="attraction"]'],t:x=>x.tourism==='viewpoint'||x.tourism==='attraction'||(!!x.historic&&x.memorial!=='stolperstein'&&x.historic!=='boundary_stone')},
+  snack:{n:'Kiosk, Café, Bäcker',fb:'Kiosk',footOnly:1,q:['node["shop"~"^(kiosk|bakery)$"]','node["amenity"~"^(cafe|ice_cream)$"]'],t:x=>/^(kiosk|bakery)$/.test(x.shop)||/^(cafe|ice_cream)$/.test(x.amenity)},
+  water:{n:'Wasser',fb:'Wasser',q:['node["amenity"~"^(drinking_water|fountain)$"]','nwr["natural"="water"]["name"]'],t:x=>/^(drinking_water|fountain)$/.test(x.amenity)||x.natural==='water'},
+  art:{n:'Kunst',fb:'Kunstwerk',q:['nwr["tourism"="artwork"]'],t:x=>x.tourism==='artwork'},
+  church:{n:'Kirche',fb:'Kirche',q:['nwr["amenity"="place_of_worship"]'],t:x=>x.amenity==='place_of_worship'}
+};
+const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+const OSRM='https://routing.openstreetmap.de';
+
+let S=Object.assign({start:null,mode:'foot',min:{foot:30,bike:60},cats:['park','play','sight','water'],visited:{},last:null},load('zr-state',{}));
+const persist=()=>save('zr-state',S);
+let wxReady=false; // Wetter erst laden, wenn alles initialisiert ist
+const modeCats=()=>Object.keys(CATS).filter(k=>!(S.mode==='bike'&&CATS[k].footOnly));
+
+/* ---------- Geometrie ---------- */
+const R=6371000,rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+function dist(a,b){const dLa=rad(b[0]-a[0]),dLo=rad(b[1]-a[1]);const h=Math.sin(dLa/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function bearing(a,b){const y=Math.sin(rad(b[1]-a[1]))*Math.cos(rad(b[0]));const x=Math.cos(rad(a[0]))*Math.sin(rad(b[0]))-Math.sin(rad(a[0]))*Math.cos(rad(b[0]))*Math.cos(rad(b[1]-a[1]));return (deg(Math.atan2(y,x))+360)%360}
+function dest(a,brg,d){const dr=d/R,b=rad(brg),la=rad(a[0]),lo=rad(a[1]);const la2=Math.asin(Math.sin(la)*Math.cos(dr)+Math.cos(la)*Math.sin(dr)*Math.cos(b));const lo2=lo+Math.atan2(Math.sin(b)*Math.sin(dr)*Math.cos(la),Math.cos(dr)-Math.sin(la)*Math.sin(la2));return [deg(la2),deg(lo2)]}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+const fmtKm=m=>(m/1000).toLocaleString('de-DE',{maximumFractionDigits:1,minimumFractionDigits:1});
+const fmtM=m=>m<1000?Math.round(m/10)*10+' m':fmtKm(m)+' km';
+
+/* ---------- Karte ---------- */
+const map=L.map('map',{zoomControl:false}).setView(S.start||DEFAULT_START,15);
+L.control.zoom({position:'topright'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+const icon=c=>L.divIcon({className:'',html:`<div class="pin ${c}"></div>`,iconSize:c==='goal'?[28,28]:[22,22],iconAnchor:c==='goal'?[14,14]:[11,11]});
+let startMk=null,goalMk=null,routeLn=null,meMk=null,picking=false,watchId=null;
+
+function setStart(ll,pan){
+  S.start=[+ll[0].toFixed(5),+ll[1].toFixed(5)];persist();
+  if(!startMk)startMk=L.marker(S.start,{icon:icon('start'),title:'Start'}).addTo(map).bindTooltip('Start');
+  else startMk.setLatLng(S.start);
+  if(pan)map.setView(S.start,15);
+  updateWhere();if(wxReady)loadWeather();
+}
+function updateWhere(){$('#where').textContent=S.start?'Start gesetzt':'Noch kein eigener Start, unten festlegen'}
+if(S.start)setStart(S.start);else updateWhere();
+
+$('#pick').addEventListener('click',()=>{picking=!picking;$('#map').classList.toggle('picking',picking);
+  setStatus(picking?'Tippt auf die Karte, um den Startpunkt zu setzen.':'',false,picking)});
+map.on('click',e=>{if(!picking)return;picking=false;$('#map').classList.remove('picking');setStart([e.latlng.lat,e.latlng.lng]);setStatus('Startpunkt gespeichert.')});
+
+function locate(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no(new Error('Standort wird von diesem Browser nicht unterstützt.'));
+  navigator.geolocation.getCurrentPosition(p=>ok([p.coords.latitude,p.coords.longitude]),e=>no(new Error(e.code===1?'Standortzugriff wurde abgelehnt.':'Standort nicht gefunden.')),{enableHighAccuracy:true,timeout:15000})})}
+$('#here').addEventListener('click',async()=>{setStatus('Suche euren Standort …');try{setStart(await locate(),true);setStatus('Startpunkt auf euren Standort gesetzt.')}catch(e){setStatus(e.message,true)}});
+
+$('#live').addEventListener('click',()=>{
+  const b=$('#live');
+  if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;if(meMk){meMk.remove();meMk=null}b.setAttribute('aria-pressed','false');b.textContent='Live-Standort anzeigen';return}
+  if(!navigator.geolocation)return setStatus('Standort wird nicht unterstützt.',true);
+  let first=true;
+  watchId=navigator.geolocation.watchPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];
+    if(!meMk)meMk=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]}),interactive:false}).addTo(map);else meMk.setLatLng(ll);
+    if(first){map.panTo(ll);first=false}},e=>setStatus(e.code===1?'Standortzugriff wurde abgelehnt.':'Standort nicht gefunden.',true),{enableHighAccuracy:true});
+  b.setAttribute('aria-pressed','true');b.textContent='Live-Standort aus';
+});
+
+/* ---------- Bedienelemente ---------- */
+function renderControls(){
+  for(const m in MODES)$('#m-'+m).setAttribute('aria-pressed',S.mode===m);
+  const cur=S.min[S.mode];
+  $('#durs').innerHTML=MODES[S.mode].durs.map(d=>`<button class="chip" data-d="${d}" aria-pressed="${d===cur}">${d<60?d+' Min.':(d/60).toLocaleString('de-DE')+' Std.'}</button>`).join('');
+  $('#min').value=cur;
+  $('#cats').innerHTML=modeCats().map(k=>`<button class="chip" data-c="${k}" aria-pressed="${S.cats.includes(k)}">${CATS[k].n}</button>`).join('');
+}
+renderControls();
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;S.mode=b.dataset.mode;persist();renderControls()});
+$('#durs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.min[S.mode]=+b.dataset.d;persist();renderControls()});
+$('#min').addEventListener('change',e=>{S.min[S.mode]=Math.min(300,Math.max(10,Math.round(+e.target.value)||30));persist();renderControls()});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c;
+  S.cats=S.cats.includes(k)?S.cats.filter(x=>x!==k):[...S.cats,k];persist();renderControls()});
+
+function setStatus(t,err,hint){const s=$('#status');s.textContent=t||'';s.className=err?'err':hint?'hint':''}
+
+/* ---------- Ziel-Lotterie (Overpass) ---------- */
+// Alle Ziele der Umgebung einmal pro Woche laden und lokal merken; jeder Zug danach geht sofort
+let poiCache=load('zr-pois3',{});
+const WEEK=7*864e5;
+function cachePut(key,pois){
+  poiCache[key]={at:Date.now(),pois};
+  const keys=Object.keys(poiCache).sort((a,b)=>poiCache[b].at-poiCache[a].at);
+  keys.slice(4).forEach(k=>delete poiCache[k]);
+  save('zr-pois3',poiCache);
+}
+// Bei ausgelasteten Servern bis zu dreimal mit Pause neu versuchen
+async function overpass(q){
+  for(let a=0;;a++){
+    try{return await overpassOnce(q)}
+    catch(e){
+      if(a>=2)throw e;
+      const w=5*(a+1);
+      setStatus(`OpenStreetMap-Server ausgelastet, neuer Versuch in ${w} s …`);
+      await new Promise(r=>setTimeout(r,w*1000));
+    }
+  }
+}
+// Alle Server gleichzeitig fragen, der schnellste gewinnt
+function overpassOnce(q){
+  const ctrls=OVERPASS.map(()=>new AbortController());
+  const timer=setTimeout(()=>ctrls.forEach(c=>c.abort()),90000);
+  return Promise.any(OVERPASS.map((url,i)=>fetch(url,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:ctrls[i].signal})
+    .then(r=>{if(!r.ok)throw new Error('Overpass '+r.status);return r.json()})
+    .then(j=>{if(!j||!Array.isArray(j.elements)||(j.remark&&/runtime error|out of memory/i.test(j.remark)))throw new Error('Overpass unvollständig');return j})
+    .then(j=>{ctrls.forEach((c,k)=>k!==i&&c.abort());return j})))
+  .catch(()=>{throw new Error('Die Zielsuche (OpenStreetMap) antwortet gerade nicht.')})
+  .finally(()=>clearTimeout(timer));
+}
+async function getPois(start){
+  const key=S.mode+'|'+start.map(x=>x.toFixed(3)).join(',');
+  const hit=poiCache[key];
+  let pois=hit&&Date.now()-hit.at<WEEK?hit.pois:null;
+  if(!pois){
+    const RMAX=S.mode==='bike'?9000:3000;
+    const n=dest(start,0,RMAX)[0],s=dest(start,180,RMAX)[0],e=dest(start,90,RMAX)[1],w=dest(start,270,RMAX)[1];
+    const cats=modeCats();
+    const parts=cats.flatMap(k=>CATS[k].q).map(x=>x+';').join('');
+    const t0=Date.now();
+    const tick=setInterval(()=>setStatus(`Lade einmalig die Ziele der Umgebung aus OpenStreetMap … ${Math.round((Date.now()-t0)/1000)} s`),1000);
+    setStatus('Lade einmalig die Ziele der Umgebung aus OpenStreetMap …');
+    let j;
+    try{j=await overpass(`[out:json][timeout:80][bbox:${s.toFixed(4)},${w.toFixed(4)},${n.toFixed(4)},${e.toFixed(4)}];(${parts});out center tags;`)}
+    catch(err){if(hit)return expand(hit.pois,start);throw err}   // lieber veraltete Liste als gar keine
+    finally{clearInterval(tick)}
+    pois=[];
+    for(const el of j.elements||[]){
+      const ll=el.type==='node'?[el.lat,el.lon]:el.center?[el.center.lat,el.center.lon]:null;
+      if(!ll)continue;const tg=el.tags||{};
+      const cat=cats.find(k=>CATS[k].t(tg));if(!cat)continue;
+      const p={i:el.type[0]+el.id,l:[+ll[0].toFixed(5),+ll[1].toFixed(5)],c:cat,n:tg.name||''};
+      if(tg.wikidata)p.w=tg.wikidata;if(tg.wikipedia)p.p=tg.wikipedia;if(tg.wikimedia_commons)p.m=tg.wikimedia_commons;if(tg.image)p.g=tg.image;
+      pois.push(p);
+    }
+    cachePut(key,pois);
+  }
+  return expand(pois,start);
+}
+const expand=(pois,start)=>pois.map(p=>({id:p.i,ll:p.l,cat:p.c,name:p.n||CATS[p.c].fb,named:!!p.n,d:dist(start,p.l),wd:p.w,wp:p.p,cm:p.m,img:p.g}));
+function choose(pois,r,exclude){
+  const fresh=pois.filter(p=>S.cats.includes(p.cat)&&!S.visited[p.id]&&p.id!==exclude);
+  let c=fresh.filter(p=>p.d>=r*.4&&p.d<=r);
+  if(!c.length)c=fresh.filter(p=>p.d>=r*.2&&p.d<=r*1.15);
+  if(!c.length)return null;
+  // benannte Ziele leicht bevorzugen, Kategorien gleich gewichten
+  const cats=[...new Set(c.map(p=>p.cat))];const cat=pickOne(cats);
+  const inCat=c.filter(p=>p.cat===cat);const named=inCat.filter(p=>p.named);
+  return pickOne(named.length&&Math.random()<.75?named:inCat);
+}
+
+/* ---------- Rundroute (OSRM) ---------- */
+async function route(pts){
+  const coords=pts.map(p=>`${p[1].toFixed(6)},${p[0].toFixed(6)}`).join(';');
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);
+  const r=await fetch(`${OSRM}/${MODES[S.mode].profile}/route/v1/driving/${coords}?overview=full&geometries=geojson&continue_straight=true`,{signal:ac.signal})
+    .catch(()=>{throw new Error('Der Routing-Dienst antwortet gerade nicht.')}).finally(()=>clearTimeout(to));
+  if(!r.ok)throw new Error('Routing '+r.status);
+  const j=await r.json();if(j.code!=='Ok'||!j.routes.length)throw new Error('Keine Route gefunden.');
+  return {dist:j.routes[0].distance,line:j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]])};
+}
+function loopVia(start,goal,scale){
+  const d=dist(start,goal),b=bearing(start,goal);
+  return dest(start,b+(Math.random()<.5?-1:1)*rnd(50,85),d*rnd(.55,.8)*scale);
+}
+
+let cur=null,busy=false;
+async function plan(keepGoal){
+  if(busy)return;busy=true;$('#go').disabled=true;
+  const start=S.start||DEFAULT_START;
+  const minutes=S.min[S.mode],mpm=MODES[S.mode].mpm,want=minutes*mpm,r=want/2/1.35;
+  let note='';
+  try{
+    let goal=keepGoal&&cur?cur.goal:null;
+    if(!goal&&S.cats.some(k=>modeCats().includes(k))){
+      let pois=[];
+      try{pois=await getPois(start)}catch(e){note=e.message+' Deshalb gibt es diesmal eine Zufallsrunde ohne Ziel, später einfach nochmal probieren.'}
+      const p=choose(pois,r,cur&&cur.goal.id);
+      if(p)goal={id:p.id,ll:p.ll,name:p.name,cat:CATS[p.cat].n,wd:p.wd,wp:p.wp,cm:p.cm,img:p.img};
+      else if(pois.length)note='Kein passendes Ziel in Reichweite, deshalb eine Zufallsrunde ohne Ziel.';
+    }
+    if(!goal)goal={id:null,ll:dest(start,rnd(0,360),r*.85),name:'Zufallsrunde',cat:'Ohne Ziel'};
+    setStatus('Plane die Runde …');
+    let best=null,scale=1;
+    for(let i=0;i<3;i++){
+      const g=goal.id?goal.ll:dest(start,bearing(start,goal.ll),dist(start,goal.ll)*scale);
+      const rt=await route([start,g,loopVia(start,g,goal.id?1:1),start]);
+      const off=Math.abs(rt.dist-want)/want;
+      if(!best||off<best.off)best={...rt,off,g};
+      if(off<.2)break;
+      if(goal.id){if(rt.dist<want)continue;break}   // mit Ziel: nur Rückweg variieren
+      scale*=Math.sqrt(want/rt.dist);
+    }
+    if(!goal.id)goal.ll=best.g;
+    cur={goal,start,dist:best.dist,line:best.line,mode:S.mode,minutes};
+    S.last=cur;persist();
+    draw(true);setStatus(note,false,!!note);
+  }catch(e){setStatus('Das hat nicht geklappt: '+e.message+' Bitte gleich nochmal versuchen.',true)}
+  finally{busy=false;$('#go').disabled=false}
+}
+function draw(fit){
+  if(!cur)return;
+  if(routeLn)routeLn.remove();
+  routeLn=L.polyline(cur.line,{color:getComputedStyle(document.documentElement).getPropertyValue('--route').trim()||'#e4572e',weight:6,opacity:.9}).addTo(map);
+  if(goalMk)goalMk.remove();
+  goalMk=L.marker(cur.goal.ll,{icon:icon('goal'),title:cur.goal.name}).addTo(map).bindTooltip(cur.goal.name);
+  if(!startMk)startMk=L.marker(cur.start,{icon:icon('start')}).addTo(map).bindTooltip('Start');
+  if(fit)map.fitBounds(routeLn.getBounds(),{padding:[30,30]});
+  const m=MODES[cur.mode];
+  $('#result').hidden=false;
+  $('#r-cat').textContent=cur.goal.cat+' · '+m.n;
+  $('#r-name').textContent=cur.goal.name;
+  $('#r-km').textContent=fmtKm(cur.dist);
+  $('#r-min').textContent=Math.round(cur.dist/m.mpm);
+  $('#r-goal').textContent=fmtM(dist(cur.start,cur.goal.ll));
+  $('#visit').disabled=!cur.goal.id||!!S.visited[cur.goal.id];
+  $('#visit').textContent=cur.goal.id&&S.visited[cur.goal.id]?'Schon besucht':'Ziel besucht ✓';
+  renderWind();renderPhoto();
+}
+$('#go').addEventListener('click',()=>plan(false));
+$('#again').addEventListener('click',()=>plan(true));
+$('#other').addEventListener('click',()=>plan(false));
+
+/* ---------- Wetter (Open-Meteo, ohne Schlüssel) ---------- */
+let wx=null;
+const WMO=c=>c===0?['☀️','klar']:c<=2?['🌤️',c===1?'überwiegend klar':'teils bewölkt']:c===3?['☁️','bedeckt']:c<=48?['🌫️','Nebel']:c<=57?['🌦️','Nieselregen']:c<=67?['🌧️','Regen']:c<=77?['🌨️','Schnee']:c<=82?['🌦️','Regenschauer']:c<=86?['🌨️','Schneeschauer']:['⛈️','Gewitter'];
+const DIRS=['Nord','Nordost','Ost','Südost','Süd','Südwest','West','Nordwest'];
+const dirName=d=>DIRS[Math.round(d/45)%8];
+async function loadWeather(){
+  const s=S.start||DEFAULT_START;
+  try{
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${s[0].toFixed(2)}&longitude=${s[1].toFixed(2)}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m&hourly=precipitation_probability&forecast_hours=3&timezone=Europe%2FBerlin`);
+    if(!r.ok)return;const j=await r.json(),c=j.current;
+    wx={t:c.temperature_2m,f:c.apparent_temperature,code:c.weather_code,ws:c.wind_speed_10m,wd:c.wind_direction_10m,rain:Math.max(0,...((j.hourly&&j.hourly.precipitation_probability)||[]).filter(x=>x!=null))};
+    renderWx();if(cur)renderWind();
+  }catch(e){}
+}
+function renderWx(){
+  if(!wx)return;const [ic,txt]=WMO(wx.code),el=$('#wx');
+  el.hidden=false;el.classList.toggle('warn',wx.rain>=60||wx.code>=95);
+  el.innerHTML=`<span class="ic" aria-hidden="true">${ic}</span><span><b>${Math.round(wx.t)}°</b> ${esc(txt)}, gefühlt ${Math.round(wx.f)}°<small>Wind ${Math.round(wx.ws)} km/h aus ${dirName(wx.wd)} · Regen in den nächsten 3 Std.: ${Math.round(wx.rain)} %</small></span>`;
+}
+function renderWind(){
+  const p=$('#r-wind');p.hidden=true;
+  if(!wx||!cur||cur.mode!=='bike'||wx.ws<10)return;
+  const b=bearing(cur.start,cur.goal.ll),diff=Math.abs(((b-wx.wd)+540)%360-180);
+  if(diff<60){p.textContent=`Hinweg gegen den Wind (${Math.round(wx.ws)} km/h), zurück mit Rückenwind. Gute Wahl.`;p.hidden=false}
+  else if(diff>120){p.textContent=`Hinweg mit Rückenwind, zurück geht es gegen ${Math.round(wx.ws)} km/h Wind. Vielleicht „Anderes Ziel“?`;p.hidden=false}
+}
+wxReady=true;loadWeather();setInterval(loadWeather,15*60000);
+
+/* ---------- Rheinpegel Köln (PEGELONLINE, optional) ---------- */
+const PEGEL='https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/K%C3%96LN/W';
+async function loadRhein(){
+  const el=$('#rhein');
+  if(!S.rhein){el.hidden=true;return}
+  try{
+    const [cm,ms]=await Promise.all([fetch(PEGEL+'/currentmeasurement.json').then(r=>r.json()),fetch(PEGEL+'/measurements.json?start=PT3H').then(r=>r.json())]);
+    if(!S.rhein)return;
+    const v=cm.value,d=ms.length>1?ms[ms.length-1].value-ms[0].value:0;
+    const trend=d>=3?'steigend':d<=-3?'fallend':'gleichbleibend';
+    const veryHigh=cm.stateNswHsw==='high',high=cm.stateMnwMhw==='high';
+    const m=(v/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+    let txt=`Rhein in Köln: ${m} m, ${trend}`;
+    if(veryHigh)txt+=' · Hochwasser: Uferwege sind wahrscheinlich teilweise überflutet.';
+    else if(high)txt+=' · Erhöhter Wasserstand: Wege direkt am Ufer können stellenweise unter Wasser stehen.';
+    else txt+=cm.stateMnwMhw==='low'?' · Niedrigwasser':' · normaler Wasserstand';
+    el.textContent=txt;el.classList.toggle('warn',high||veryHigh);el.hidden=false;
+  }catch(e){el.textContent='Rheinpegel gerade nicht abrufbar.';el.classList.remove('warn');el.hidden=false}
+}
+$('#opt-rhein').checked=!!S.rhein;
+$('#opt-rhein').addEventListener('change',e=>{S.rhein=e.target.checked;persist();loadRhein()});
+loadRhein();setInterval(loadRhein,30*60000);
+
+/* ---------- Foto und Kurzinfo (Wikimedia) ---------- */
+const FP=f=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/^File:/i,''))}?width=480`;
+const CPAGE=f=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f.replace(/^File:/i,''));
+const getJson=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()};
+async function photoFor(g){
+  const out={};let wp=g.wp;
+  if(g.img&&/^https:\/\/\S+\.(jpe?g|png|webp)$/i.test(g.img))Object.assign(out,{src:g.img,cap:'Foto aus OpenStreetMap',href:g.img});
+  else if(g.cm&&/^File:/i.test(g.cm))Object.assign(out,{src:FP(g.cm),cap:'Foto: Wikimedia Commons',href:CPAGE(g.cm)});
+  if(g.wd&&/^Q\d+$/.test(g.wd)){
+    try{const j=await getJson(`https://www.wikidata.org/wiki/Special:EntityData/${g.wd}.json`);const e=Object.values(j.entities)[0]||{};
+      const p18=e.claims&&e.claims.P18&&e.claims.P18[0].mainsnak.datavalue&&e.claims.P18[0].mainsnak.datavalue.value;
+      if(!out.src&&p18)Object.assign(out,{src:FP(p18),cap:'Foto: Wikimedia Commons',href:CPAGE(p18)});
+      if(!wp&&e.sitelinks&&e.sitelinks.dewiki)wp='de:'+e.sitelinks.dewiki.title;
+    }catch(e){}
+  }
+  if(wp&&/^[a-z]{2,3}:./.test(wp)){
+    const i=wp.indexOf(':'),lang=wp.slice(0,i),title=wp.slice(i+1);
+    try{const j=await getJson(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g,'_'))}`);
+      if(j.extract)out.extract=j.extract.length>260?j.extract.slice(0,j.extract.lastIndexOf(' ',250))+' …':j.extract;
+      out.wiki=j.content_urls&&j.content_urls.mobile&&j.content_urls.mobile.page;
+      if(!out.src&&j.thumbnail)Object.assign(out,{src:j.thumbnail.source,cap:'Foto: Wikipedia',href:out.wiki});
+    }catch(e){}
+  }
+  if(!out.src){
+    try{const j=await getJson(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=geosearch&ggscoord=${g.ll[0]}%7C${g.ll[1]}&ggsradius=150&ggslimit=10&ggsnamespace=6&prop=imageinfo&iiprop=url%7Cmime&iiurlwidth=480`);
+      const pages=Object.values((j.query&&j.query.pages)||{}).filter(p=>p.imageinfo&&/jpeg|png|webp/.test(p.imageinfo[0].mime)).sort((a,b)=>a.index-b.index);
+      if(pages.length){const ii=pages[0].imageinfo[0];Object.assign(out,{src:ii.thumburl||ii.url,cap:'Foto aus der Nähe (Wikimedia Commons)',href:ii.descriptionurl})}
+    }catch(e){}
+  }
+  return out;
+}
+let photoToken=0;
+async function renderPhoto(){
+  const fig=$('#r-photo'),ex=$('#r-extract'),tok=++photoToken;
+  fig.hidden=true;ex.hidden=true;
+  if(!cur||!cur.goal.id)return;
+  const g=cur.goal,key='ph:'+g.id;
+  let info=photoCache[key];
+  if(!info){info=await photoFor(g);if(tok!==photoToken)return;photoCache[key]=info;save('zr-photos',trimPhotos())}
+  if(info.src){const img=$('#r-img');img.alt=g.name;img.onerror=()=>{fig.hidden=true};img.src=info.src;
+    $('#r-cap').innerHTML=info.href?`<a href="${esc(info.href)}" target="_blank" rel="noopener">${esc(info.cap)}</a>`:esc(info.cap);fig.hidden=false}
+  if(info.extract){ex.innerHTML=esc(info.extract)+(info.wiki?` <a href="${esc(info.wiki)}" target="_blank" rel="noopener">Wikipedia</a>`:'');ex.hidden=false}
+}
+let photoCache=load('zr-photos',{});
+function trimPhotos(){const k=Object.keys(photoCache);if(k.length>150)k.slice(0,k.length-150).forEach(x=>delete photoCache[x]);return photoCache}
+
+/* ---------- Besucht ---------- */
+function renderVisited(){
+  const v=Object.entries(S.visited).sort((a,b)=>b[1].at-a[1].at);
+  $('#vcount').textContent=v.length;
+  $('#visited').innerHTML=v.length?v.map(([id,x])=>`<li><span class="t">${esc(x.name)}<small>${esc(x.cat)} · ${new Date(x.at).toLocaleDateString('de-DE')}</small></span><button data-id="${esc(id)}" aria-label="Aus Liste entfernen">✕</button></li>`).join(''):'<li class="mute">Noch nichts besucht.</li>';
+}
+$('#visit').addEventListener('click',()=>{if(!cur||!cur.goal.id)return;S.visited[cur.goal.id]={name:cur.goal.name,cat:cur.goal.cat,at:Date.now()};persist();renderVisited();draw(false)});
+$('#visited').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;delete S.visited[b.dataset.id];persist();renderVisited();draw(false)});
+renderVisited();
+
+/* ---------- GPX ---------- */
+$('#gpx').addEventListener('click',()=>{
+  if(!cur)return;
+  const name=`Zufallsrunde ${cur.goal.name}`;
+  const pts=cur.line.map(p=>`<trkpt lat="${p[0].toFixed(6)}" lon="${p[1].toFixed(6)}"/>`).join('');
+  const gpx=`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Zufallsrunde" xmlns="http://www.topografix.com/GPX/1/1"><wpt lat="${cur.goal.ll[0].toFixed(6)}" lon="${cur.goal.ll[1].toFixed(6)}"><name>${esc(cur.goal.name)}</name></wpt><trk><name>${esc(name)}</name><trkseg>${pts}</trkseg></trk></gpx>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gpx],{type:'application/gpx+xml'}));
+  a.download=`zufallsrunde-${new Date().toLocaleDateString('de-DE').replace(/\./g,'-')}.gpx`;document.body.append(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+});
+
+/* letzte Runde wiederherstellen */
+if(S.last&&S.last.line){cur=S.last;draw(true)}
+}
+</script>
+</body>
+</html>
