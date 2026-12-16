@@ -51,6 +51,32 @@ header{order:-3}#wx,#rhein{order:-2}
 #help li{display:list-item;border:0;padding:4px 0;font-size:15px;line-height:1.4}
 #go-sub{margin-top:6px;font-size:13px}
 .help{font-size:13px;margin:-2px 0 10px}
+/* Statistik und Sammlungen */
+#stats summary{font-size:17px}
+.st-sec{margin-top:16px}
+.st-sec h3{font-size:13px;margin:0 0 6px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:99px}
+.st-grid{display:flex;gap:20px;flex-wrap:wrap}
+.st-grid b{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:26px;display:block;line-height:1}
+.st-grid span{color:var(--mute);font-size:13px}
+.st-rank{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:26px;color:var(--blue)}
+@media(prefers-color-scheme:dark){.st-rank{color:#8fb3f5}}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.badge{border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;font-size:12px;line-height:1.25;color:var(--mute)}
+.badge .e{font-size:28px;display:block;line-height:1.2}
+.badge b{display:block;font-size:13px;color:var(--ink)}
+.badge.off .e{filter:grayscale(1);opacity:.35}
+.badge.off b{color:var(--mute)}
+.vlist{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:13px}
+.vlist span{padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.vlist span.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.vbez{margin:10px 0 4px;font-weight:600;font-size:14px}
+.st-rows li{padding:6px 0}
+.st-rows li b{font-weight:600}
+#stats-body .chips span{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:14px}
+#stats-body .chips span.zero{color:var(--mute)}
+.linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;padding:0;min-height:36px;font-weight:500}
 #wx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:15px}
 #wx .ic{font-size:30px;line-height:1}
 #wx b{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:24px}
@@ -177,10 +203,16 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 </div>
 <p class="mute help" data-t="againHelp"></p>
 <div class="row" style="margin-top:8px">
-<button class="sec" id="visit">Ziel besucht ✓</button>
+<button class="pri" id="done" data-t="doneBtn">✓ Runde geschafft</button>
 <button class="sec" id="gpx" data-t="gpx">GPX speichern</button>
 </div>
+<p class="mute help" style="margin-top:8px" data-t="doneHelp"></p>
 </div>
+
+<details class="card" id="stats">
+<summary id="stats-sum">🏅</summary>
+<div id="stats-body"></div>
+</details>
 
 <div class="card">
 <h2 data-t="hStart">Start und Standort</h2>
@@ -271,6 +303,25 @@ de:{
  navIn:'In {d} Metern',navNow:'Jetzt',navGo:'Navigation läuft. Los geht’s!',navTurn:'{dir} abbiegen',navRound:'im Kreisverkehr die {n}. Ausfahrt nehmen',navUturn:'wenden',
  navStraight:'Geradeaus weiter',navAtGoal:'Ziel erreicht: {n}. Jetzt geht es auf anderem Weg zurück.',navHalf:'Halbzeit! Jetzt geht es zurück.',navHome:'Zurück am Start. Schöne Runde!',
  navGoalShort:'Ziel',navHomeShort:'Start',navOff:'Ihr seid von der Route abgekommen. Ich rechne neu.',navThen:'dann {dir}',
+ doneBtn:'✓ Runde geschafft',doneYes:'Runde gezählt ✓',doneHelp:'Geschafft? Dann zählt die Runde für eure Statistik. Mit „Navigation starten“ zählt sie automatisch, per GPS gemessen.',
+ celeb:'🎉 Runde gezählt: {km} km in {t}',celebVeedel:' · Neue Veedel: {v}',celebBadge:' · Neues Abzeichen: {b}!',celebRank:' · Neuer Rang: {r}!',
+ sayCeleb:'Runde gezählt.',sayBadge:'Neues Abzeichen: {b}.',sayRank:'Neuer Rang: {r}.',
+ statsH:'🏅 {rank} · {km} km gesamt',stNext:'Noch {km} km bis „{r}“',stTop:'Höchster Rang erreicht!',stBikeNote:'Radkilometer zählen für den Rang zu einem Drittel.',
+ stTotal:'Gesamt',stRuns:'Runden',stKm:'Kilometer',stTime:'unterwegs',stSplit:'Zu Fuß {f} km · Rad {b} km',
+ stWeek:'Diese Woche',stWeekGoal:'Wochenziel',stWeekOf:'{a} von {b} km',stWeekDone:'Wochenziel geschafft! 🎉',
+ stRecords:'Rekorde',recFoot:'Längste Runde zu Fuß',recBike:'Längste Radtour',recWeek:'Beste Woche',recStreak:'Längste Serie',curStreak:'Aktuelle Serie',week1:'1 Woche',weeksN:'{n} Wochen',streakHint:'Serie = Wochen in Folge mit mindestens einer Runde.',
+ stCompare:'Wie weit ist das?',cmpBefore:'Bis {city} ({km} km Luftlinie von Köln) fehlen noch {rest} km.',cmpPassed:'Schon weiter als von Köln nach {city} ({km} km Luftlinie)!',cmpDom:'Das sind {n}-mal der Dom (157 m) hintereinander.',
+ stBadges:'Abzeichen',stBadgesN:'{n} von {m}',stGoals:'Ziele-Sammlung',stGoalsHint:'Besuchte Ziele je Art.',
+ stVeedel:'Veedel-Sammlung',stVeedelN:'{n} von 86 Kölner Veedeln',stVeedelAll:'Alle Veedel ansehen',stVeedelHint:'Zählt alle Stadtteile, durch die eure geschafften Runden führen.',stVeedelErr:'Veedel-Daten gerade nicht ladbar.',
+ stLast:'Letzte Runden',stMeasured:'gemessen',stPlanned:'geplant',stDel:'Runde löschen',stDelQ:'Diese Runde aus der Statistik löschen?',
+ stReset:'Statistik zurücksetzen',stResetQ:'Wirklich alle Runden, Abzeichen und Veedel löschen? Das lässt sich nicht rückgängig machen.',
+ stEmpty:'Noch keine Runde gezählt. Nach einer Runde „Runde geschafft“ tippen – mit Navigation zählt sie automatisch.',
+ ranks:['Neuling','Spaziergänger','Wandervogel','Veedelskenner','Stadtkenner','Stadtführer','Rhein-Legende'],
+ b_first:['Erste Runde','Die erste Runde geschafft'],b_rain:['Regenheld','Eine Runde bei Regen'],b_frost:['Frostbeule','Eine Runde bei 0 °C oder kälter'],
+ b_sun:['Sonnenkind','Eine Runde bei 25 °C oder mehr'],b_early:['Frühaufsteher','Zwischen 4 und 7 Uhr losgegangen'],b_night:['Nachteule','Zwischen 21 und 4 Uhr losgegangen'],
+ b_brave:['Ohne Wenn und Aber','Das erste gezogene Ziel genommen'],b_elf:['Elfter Elfter','Eine Runde am 11.11.'],b_ten:['Zehner','10 km zu Fuß in einer Runde'],
+ b_bike30:['Rheinradler','30 km mit dem Rad in einer Runde'],b_hopper:['Veedelshüpfer','5 Veedel in einer Runde'],b_rhine:['Rheinquerer','Beide Rheinseiten in einer Runde'],
+ b_flood:['Hochwasser-Gucker','Eine Runde bei hohem Rheinpegel'],b_streak4:['Dranbleiber','4 Wochen in Folge unterwegs'],b_v20:['Stadtentdecker','20 Veedel gesammelt'],b_collector:['Sammler','10 Ziele besucht'],
  dirw:{left:'links','right':'rechts','slight left':'leicht links','slight right':'leicht rechts','sharp left':'scharf links','sharp right':'scharf rechts',straight:'geradeaus',uturn:'wenden'}
 },
 ksh:{
@@ -319,6 +370,25 @@ ksh:{
  navIn:'En {d} Meter',navNow:'Jetz',navGo:'Et Navi läuf. Loss jonn!',navTurn:'{dir} afbeeje',navRound:'em Kreisverkehr de {n}. Usfahrt nemme',navUturn:'ömdriehe',
  navStraight:'Jradus wigger',navAtGoal:'Ehr sid am Ziel: {n}. Jetz jeiht et op nem andere Wääch zeröck.',navHalf:'Halv Zigg! Jetz jeiht et zeröck.',navHome:'Widder am Start. Dat wor en schön Rund!',
  navGoalShort:'Ziel',navHomeShort:'Start',navOff:'Ehr sid vum Wääch avjekumme. Ich rechne neu.',navThen:'dann {dir}',
+ doneBtn:'✓ Rund jeschaff',doneYes:'Rund jezallt ✓',doneHelp:'Jeschaff? Dann zällt de Rund för ür Statistik. Met „Navi aanmaache“ zällt se vun allein, met GPS jemesse.',
+ celeb:'🎉 Rund jezallt: {km} km en {t}',celebVeedel:' · Neu Veedel: {v}',celebBadge:' · Neu Abzeiche: {b}!',celebRank:' · Neue Rang: {r}!',
+ sayCeleb:'Rund jezallt.',sayBadge:'Neu Abzeiche: {b}.',sayRank:'Neue Rang: {r}.',
+ statsH:'🏅 {rank} · {km} km insjesamp',stNext:'Noch {km} km bes „{r}“',stTop:'Hüher jeiht et nit!',stBikeNote:'Radkilometer zälle för dr Rang e Drittel.',
+ stTotal:'Insjesamp',stRuns:'Runde',stKm:'Kilometer',stTime:'ungerwähs',stSplit:'Zo Foß {f} km · Rad {b} km',
+ stWeek:'Die Woch',stWeekGoal:'Wocheziel',stWeekOf:'{a} vun {b} km',stWeekDone:'Wocheziel jeschaff! 🎉',
+ stRecords:'Rekorde',recFoot:'Längste Rund zo Foß',recBike:'Längste Radtour',recWeek:'Beste Woch',recStreak:'Längste Serie',curStreak:'Serie jetz',week1:'1 Woch',weeksN:'{n} Woche',streakHint:'Serie = Woche hingerenein met winnichstens einer Rund.',
+ stCompare:'Wie wigg es dat?',cmpBefore:'Bes {city} ({km} km Luflinie vun Kölle) fählen noch {rest} km.',cmpPassed:'Ald wigger wie vun Kölle noh {city} ({km} km Luflinie)!',cmpDom:'Dat sin {n} Mol dr Dom (157 m) hingerenein.',
+ stBadges:'Abzeiche',stBadgesN:'{n} vun {m}',stGoals:'Ziele-Sammlung',stGoalsHint:'Besökte Ziele noh Aat.',
+ stVeedel:'Veedel-Sammlung',stVeedelN:'{n} vun 86 Kölsche Veedel',stVeedelAll:'All Veedel aanluure',stVeedelHint:'Zällt all Veedel, durch die ür jeschaffte Runde jonn.',stVeedelErr:'De Veedel-Date sin jrad nit ze krije.',
+ stLast:'Letzte Runde',stMeasured:'jemesse',stPlanned:'jeplant',stDel:'Rund fottschmieße',stDelQ:'Die Rund us dr Statistik fottschmieße?',
+ stReset:'Statistik zeröcksetze',stResetQ:'Wirklich all Runde, Abzeiche un Veedel fottschmieße? Dat jeiht nit mih zeröck.',
+ stEmpty:'Noch kei Rund jezallt. Noh ner Rund „Rund jeschaff“ dröcke – met Navi zällt se vun allein.',
+ ranks:['Imi','Zojereiste','Foßjänger','Veedelskenner','Kölsch Hätz','Stadtführer','Rhing-Legend'],
+ b_first:['Eetste Rund','De eetste Rund jeschaff'],b_rain:['Räänheld','En Rund em Rään'],b_frost:['Frostbüül','En Rund bei 0 °C oder kälder'],
+ b_sun:['Sonnekind','En Rund bei 25 °C oder mih'],b_early:['Fröhopsteher','Zwesche 4 un 7 Uhr loss jejange'],b_night:['Naachül','Zwesche 21 un 4 Uhr loss jejange'],
+ b_brave:['Ohne Wenn un Ävver','Et eetste Ziel jenomme'],b_elf:['Elfte Elfte','En Rund am 11.11.'],b_ten:['Zehner','10 km zo Foß en einer Rund'],
+ b_bike30:['Rhingradler','30 km met dem Rad en einer Rund'],b_hopper:['Veedelshöpper','5 Veedel en einer Rund'],b_rhine:['Övver dr Rhing','Beidse Sigge vum Rhing en einer Rund'],
+ b_flood:['Huhwasser-Kieker','En Rund, wann dr Rhing huh steiht'],b_streak4:['Draanbliever','4 Woche hingerenein ungerwähs'],b_v20:['Stadtentdecker','20 Veedel jesammelt'],b_collector:['Sammler','10 Ziele besök'],
  dirw:{left:'links','right':'räächs','slight left':'e bessche links','slight right':'e bessche räächs','sharp left':'schärp links','sharp right':'schärp räächs',straight:'jradus',uturn:'ömdriehe'}
 }};
 const t=(k,v={})=>{const s=(T[S.lang]&&T[S.lang][k])??T.de[k]??k;return typeof s==='string'?s.replace(/\{(\w+)\}/g,(_,x)=>v[x]??''):s};
@@ -545,7 +615,7 @@ async function plan(keepGoal){
       scale*=Math.sqrt(want/rt.dist);
     }
     if(!goal.id)goal.ll=best.g;
-    cur={goal,start,dist:best.dist,line:best.line,mode:S.mode,minutes,legs:best.legs,wps:[start,best.g,best.via,start],roles:['goal','via','home']};
+    cur={goal,start,dist:best.dist,line:best.line,mode:S.mode,minutes,legs:best.legs,wps:[start,best.g,best.via,start],roles:['goal','via','home'],rr:keepGoal&&cur?cur.rr:rerolls};
     S.last=cur;persist();
     draw(true);setStatus(note,false,!!note);
   }catch(e){setStatus(t('failed',{m:e.message}),true)}
@@ -570,17 +640,19 @@ function draw(fit){
   $('#r-km').textContent=fmtKm(cur.dist);
   $('#r-min').textContent=Math.round(cur.dist/m.mpm);
   $('#r-goal').textContent=fmtM(dist(cur.start,cur.goal.ll));
-  $('#visit').disabled=!cur.goal.id||!!S.visited[cur.goal.id];
-  $('#visit').textContent=t(cur.goal.id&&S.visited[cur.goal.id]?'visited':'visit');
+  $('#done').disabled=!!cur.done;
+  $('#done').textContent=t(cur.done?'doneYes':'doneBtn');
   // Übergabe an Google Maps: Ziel und Umweg-Punkt als Zwischenstopps, zurück zum Start
   const f=p=>p[0].toFixed(6)+','+p[1].toFixed(6);
   const wp=cur.wps?[cur.wps[1],cur.wps[2]]:[cur.goal.ll];
   $('#gmaps').href=`https://www.google.com/maps/dir/?api=1&destination=${f(cur.start)}&waypoints=${wp.map(f).join('%7C')}&travelmode=${cur.mode==='bike'?'bicycling':'walking'}&dir_action=navigate`;
   renderWind();renderPhoto();
 }
-$('#go').addEventListener('click',()=>plan(false));
+// Wie oft wurde neu gezogen? (für das Abzeichen „Ohne Wenn und Aber“)
+let rerolls=0;
+$('#go').addEventListener('click',()=>{if(busy)return;rerolls=0;plan(false)});
 $('#again').addEventListener('click',()=>plan(true));
-$('#other').addEventListener('click',()=>plan(false));
+$('#other').addEventListener('click',()=>{if(busy)return;rerolls++;plan(false)});
 
 /* ---------- Wetter (Open-Meteo, ohne Schlüssel) ---------- */
 let wx=null;
@@ -687,9 +759,195 @@ function renderVisited(){
   $('#vcount').textContent=v.length;
   $('#visited').innerHTML=v.length?v.map(([id,x])=>`<li><span class="t">${esc(x.name||(x.ck?t('fb_'+x.ck):''))}<small>${esc(x.ck?t('cat_'+x.ck):(x.cat||''))} · ${new Date(x.at).toLocaleDateString('de-DE')}</small></span><button data-id="${esc(id)}" aria-label="${esc(t('removeItem'))}">✕</button></li>`).join(''):`<li class="mute">${esc(t('visitedNone'))}</li>`;
 }
-$('#visit').addEventListener('click',()=>{if(!cur||!cur.goal.id)return;S.visited[cur.goal.id]={name:cur.goal.name,ck:cur.goal.ck,cat:goalCat(cur.goal),at:Date.now()};persist();renderVisited();draw(false)});
-$('#visited').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;delete S.visited[b.dataset.id];persist();renderVisited();draw(false)});
+$('#visited').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;delete S.visited[b.dataset.id];persist();renderVisited();draw(false);renderStats()});
 renderVisited();
+
+/* ---------- Veedel (Kölner Stadtteile, vereinfacht aus OpenStreetMap) ---------- */
+let VEEDEL=null,veedelP=null;
+const BEZ={1:'Innenstadt',2:'Rodenkirchen',3:'Lindenthal',4:'Ehrenfeld',5:'Nippes',6:'Chorweiler',7:'Porz',8:'Kalk',9:'Mülheim'};
+const RIGHT=ref=>ref==='105'||/^[789]/.test(ref);   // rechtsrheinisch: Deutz, Porz, Kalk, Mülheim
+function decPoly(s){const out=[];let i=0,la=0,lo=0;
+  while(i<s.length){for(let k=0;k<2;k++){let r=0,sh=0,b;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);const d=r&1?~(r>>1):r>>1;if(k)lo+=d;else la+=d}out.push([la/1e5,lo/1e5])}
+  return out}
+function loadVeedel(){
+  if(!veedelP)veedelP=fetch('veedel.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>VEEDEL=a.map(v=>{
+    const s=[],bb=[90,-90,180,-180];
+    for(const w of v.w){const p=decPoly(w);for(let i=0;i<p.length;i++){const q=p[i];bb[0]=Math.min(bb[0],q[0]);bb[1]=Math.max(bb[1],q[0]);bb[2]=Math.min(bb[2],q[1]);bb[3]=Math.max(bb[3],q[1]);if(i)s.push(p[i-1][0],p[i-1][1],q[0],q[1])}}
+    return {n:v.n,r:v.r,s,bb}})).catch(()=>{veedelP=null;return null});
+  return veedelP;
+}
+function veedelAt(p){
+  for(const v of VEEDEL){
+    if(p[0]<v.bb[0]||p[0]>v.bb[1]||p[1]<v.bb[2]||p[1]>v.bb[3])continue;
+    let inside=false;const s=v.s;
+    for(let i=0;i<s.length;i+=4){const a0=s[i],o0=s[i+1],a1=s[i+2],o1=s[i+3];
+      if((a0>p[0])!==(a1>p[0])&&p[1]<o0+(p[0]-a0)*(o1-o0)/(a1-a0))inside=!inside}
+    if(inside)return v.r;
+  }
+  return null;
+}
+// Alle Veedel entlang der Route (alle ~80 m geprüft)
+function veedelOf(line){
+  const set=new Set();if(!VEEDEL)return [];
+  for(let i=0;i<line.length;i++){
+    const a=line[i],b=line[i+1];const r0=veedelAt(a);if(r0)set.add(r0);if(!b)break;
+    const n=Math.floor(dist(a,b)/80);for(let k=1;k<=n;k++){const r=veedelAt([a[0]+(b[0]-a[0])*k/(n+1),a[1]+(b[1]-a[1])*k/(n+1)]);if(r)set.add(r)}
+  }
+  return [...set];
+}
+const veedelName=ref=>{const v=VEEDEL&&VEEDEL.find(x=>x.r===ref);return v?v.n:ref};
+
+/* ---------- Statistik, Ränge, Abzeichen ---------- */
+// Alles bleibt nur auf diesem Gerät gespeichert
+let stats=load('zr-stats',{runs:[]});
+if(!S.weekGoal)S.weekGoal=10;
+const saveStats=()=>save('zr-stats',stats);
+const RANK_KM=[0,10,25,50,100,200,400];
+const CITIES=[['Leverkusen',15],['Bonn',25],['Düsseldorf',34],['Aachen',64],['Dortmund',73],['Koblenz',82],['Frankfurt',152],['Amsterdam',210],['Hamburg',360],['Paris',400],['München',455],['Berlin',475],['Rom',1080]];
+const BADGES=[
+  ['first','👟',(r,c)=>c.n>=1],
+  ['rain','☔',r=>r.w!=null&&((r.w>=51&&r.w<=67)||(r.w>=80&&r.w<=82)||r.w>=95)],
+  ['frost','🥶',r=>r.tp!=null&&r.tp<=0],
+  ['sun','😎',r=>r.tp!=null&&r.tp>=25],
+  ['early','🌅',r=>{const h=new Date(r.at-r.s*1000).getHours();return h>=4&&h<7}],
+  ['night','🦉',r=>{const h=new Date(r.at-r.s*1000).getHours();return h>=21||h<4}],
+  ['brave','🎯',r=>r.rr===0&&!!r.ck&&r.ck!=='none'],
+  ['elf','🎭',r=>{const d=new Date(r.at);return d.getDate()===11&&d.getMonth()===10}],
+  ['ten','🏃',r=>r.mode==='foot'&&r.d>=10000],
+  ['bike30','🚴',r=>r.mode==='bike'&&r.d>=30000],
+  ['hopper','🗺️',r=>(r.v||[]).length>=5],
+  ['rhine','🌉',r=>{const v=r.v||[];return v.some(RIGHT)&&v.some(x=>!RIGHT(x))}],
+  ['flood','🌊',r=>!!r.rh],
+  ['streak4','🔥',(r,c)=>c.streak>=4],
+  ['v20','🏘️',(r,c)=>c.veedel>=20],
+  ['collector','🧺',()=>Object.keys(S.visited).length>=10]
+];
+const DAY=864e5;
+function weekKey(ts){const d=new Date(ts);d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toDateString()}
+function streakAt(weeks,ts){let n=0,d=new Date(ts);while(weeks.has(weekKey(d.getTime()))){n++;d=new Date(d.getTime()-7*DAY)}return n}
+// Alles wird aus der Liste der Runden berechnet, so bleibt Löschen einfach und stimmig
+function compute(){
+  const runs=[...stats.runs].sort((a,b)=>a.at-b.at);
+  const c={n:0,streak:0,veedel:0},weeks=new Set(),vs={},earned={},wk={};
+  let foot=0,bike=0,sec=0,longFoot=0,longBike=0,bestStreak=0;
+  for(const r of runs){
+    c.n++;weeks.add(weekKey(r.at));c.streak=streakAt(weeks,r.at);bestStreak=Math.max(bestStreak,c.streak);
+    (r.v||[]).forEach(x=>{if(!vs[x])vs[x]=r.at});c.veedel=Object.keys(vs).length;
+    if(r.mode==='bike'){bike+=r.d;longBike=Math.max(longBike,r.d)}else{foot+=r.d;longFoot=Math.max(longFoot,r.d)}
+    sec+=r.s;wk[weekKey(r.at)]=(wk[weekKey(r.at)]||0)+r.d;
+    for(const [id,,test] of BADGES)if(!earned[id]&&test(r,c))earned[id]=r.at;
+  }
+  const now=Date.now();
+  let cur=streakAt(weeks,now);if(!cur)cur=streakAt(weeks,now-7*DAY);
+  const rk=(foot+bike/3)/1000;let ri=0;RANK_KM.forEach((k,i)=>{if(rk>=k)ri=i});
+  return {runs,foot,bike,sec,longFoot,longBike,bestStreak,curStreak:cur,veedel:vs,earned,rk,ri,
+    bestWeek:Math.max(0,...Object.values(wk)),thisWeek:wk[weekKey(now)]||0};
+}
+const fmtDur=s=>{const m=Math.round(s/60);return m<60?m+' '+t('min'):Math.floor(m/60)+' '+t('hrs')+' '+(m%60)+' '+t('min')};
+const weeksTxt=n=>n===1?t('week1'):t('weeksN',{n});
+const bName=id=>t('b_'+id)[0];
+
+async function rheinHigh(){
+  try{const ac=new AbortController();setTimeout(()=>ac.abort(),5000);
+    const j=await fetch(PEGEL+'/currentmeasurement.json',{signal:ac.signal}).then(r=>r.json());
+    return j.stateMnwMhw==='high'||j.stateNswHsw==='high'}catch(e){return false}
+}
+// Runde abschließen: gemessen (Navigation) oder geplant (Knopf)
+async function finishRun(){
+  if(!cur||cur.done)return;
+  const mpm=MODES[cur.mode].mpm;
+  let d=cur.dist,s=cur.dist/mpm*60,m=0;
+  if(nav&&nav.meas>=300){d=nav.meas;s=(Date.now()-nav.t0)/1000;m=1}
+  const reached=!nav||nav.goalHit,hadNav=!!nav;
+  cur.done=true;S.last=cur;
+  if(cur.goal.id&&reached&&!S.visited[cur.goal.id])S.visited[cur.goal.id]={name:cur.goal.name,ck:cur.goal.ck,at:Date.now()};
+  persist();draw(false);renderVisited();
+  const line=cur.line,run={at:Date.now(),mode:cur.mode,d:Math.round(d),s:Math.round(s),m,ck:cur.goal.ck,rr:cur.rr,
+    w:wx?wx.code:null,tp:wx?Math.round(wx.t):null};
+  const before=compute();
+  const [rh]=await Promise.all([rheinHigh(),loadVeedel()]);
+  run.rh=rh;run.v=veedelOf(line);
+  stats.runs.push(run);saveStats();
+  const after=compute();
+  const newV=Object.keys(after.veedel).filter(x=>!before.veedel[x]).map(veedelName);
+  const newB=Object.keys(after.earned).filter(x=>!before.earned[x]);
+  let msg=t('celeb',{km:fmtKm(run.d),t:fmtDur(run.s)}),voice=t('sayCeleb');
+  if(newV.length)msg+=t('celebVeedel',{v:newV.join(', ')});
+  if(newB.length){const b=newB.map(id=>BADGES.find(x=>x[0]===id)[1]+' '+bName(id)).join(', ');msg+=t('celebBadge',{b});voice+=' '+t('sayBadge',{b:newB.map(bName).join(', ')})}
+  if(after.ri>before.ri){msg+=t('celebRank',{r:t('ranks')[after.ri]});voice+=' '+t('sayRank',{r:t('ranks')[after.ri]})}
+  setStatus(msg,false,true);
+  if(hadNav)say(voice);
+  renderStats();
+}
+$('#done').addEventListener('click',async()=>{await finishRun();if(nav)stopNav()});
+
+function renderStats(){
+  const c=compute(),ranks=t('ranks'),km=fmtKm(c.foot+c.bike);
+  $('#stats-sum').textContent=t('statsH',{rank:ranks[c.ri],km});
+  if(!c.runs.length){$('#stats-body').innerHTML=`<p class="mute" style="margin-top:10px">${esc(t('stEmpty'))}</p>`+renderGoals()+renderBadges(c);return}
+  const nextK=RANK_KM[c.ri+1],prog=nextK?Math.min(100,(c.rk-RANK_KM[c.ri])/(nextK-RANK_KM[c.ri])*100):100;
+  const wg=S.weekGoal,wp=Math.min(100,c.thisWeek/1000/wg*100);
+  const totKm=(c.foot+c.bike)/1000;
+  const passed=CITIES.filter(x=>x[1]<=totKm).pop(),next=CITIES.find(x=>x[1]>totKm);
+  let cmp=passed?t('cmpPassed',{city:passed[0],km:passed[1]}):'';
+  if(next)cmp+=(cmp?' ':'')+t('cmpBefore',{city:next[0],km:next[1],rest:(next[1]-totKm).toLocaleString('de-DE',{maximumFractionDigits:1})});
+  const dom=Math.round(totKm*1000/157);
+  const last=[...stats.runs].sort((a,b)=>b.at-a.at).slice(0,5);
+  $('#stats-body').innerHTML=`
+  <div class="st-sec"><div class="st-rank">${esc(ranks[c.ri])}</div>
+    <div class="bar" role="progressbar" aria-valuenow="${Math.round(prog)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${prog}%"></i></div>
+    <p class="mute">${esc(nextK?t('stNext',{km:Math.max(0.1,nextK-c.rk).toLocaleString('de-DE',{maximumFractionDigits:1}),r:ranks[c.ri+1]}):t('stTop'))} · ${esc(t('stBikeNote'))}</p></div>
+  <div class="st-sec"><h3>${esc(t('stTotal'))}</h3><div class="st-grid">
+    <div><b>${c.runs.length}</b><span>${esc(t('stRuns'))}</span></div>
+    <div><b>${km}</b><span>${esc(t('stKm'))}</span></div>
+    <div><b>${esc(fmtDur(c.sec))}</b><span>${esc(t('stTime'))}</span></div></div>
+    <p class="mute" style="margin-top:6px">${esc(t('stSplit',{f:fmtKm(c.foot),b:fmtKm(c.bike)}))}</p></div>
+  <div class="st-sec"><h3>${esc(t('stWeek'))}</h3>
+    <div class="bar"><i style="width:${wp}%"></i></div>
+    <div class="row"><span>${esc(wp>=100?t('stWeekDone'):t('stWeekOf',{a:fmtKm(c.thisWeek),b:wg}))}</span>
+    <label class="mute" for="wgoal" style="margin-left:auto">${esc(t('stWeekGoal'))}</label><input type="number" id="wgoal" min="1" max="500" value="${wg}" inputmode="numeric"><span class="mute">km</span></div></div>
+  <div class="st-sec"><h3>${esc(t('stRecords'))}</h3><ul class="st-rows">
+    <li><span class="t">${esc(t('recFoot'))}</span><b>${c.longFoot?fmtKm(c.longFoot)+' km':'–'}</b></li>
+    <li><span class="t">${esc(t('recBike'))}</span><b>${c.longBike?fmtKm(c.longBike)+' km':'–'}</b></li>
+    <li><span class="t">${esc(t('recWeek'))}</span><b>${fmtKm(c.bestWeek)} km</b></li>
+    <li><span class="t">${esc(t('curStreak'))}</span><b>${esc(weeksTxt(c.curStreak))}</b></li>
+    <li><span class="t">${esc(t('recStreak'))}</span><b>${esc(weeksTxt(c.bestStreak))}</b></li></ul>
+    <p class="mute">${esc(t('streakHint'))}</p></div>
+  <div class="st-sec"><h3>${esc(t('stCompare'))}</h3><p style="margin:0">${esc(cmp)}</p><p class="mute" style="margin-top:4px">${esc(t('cmpDom',{n:dom.toLocaleString('de-DE')}))}</p></div>
+  ${renderBadges(c)}
+  ${renderGoals()}
+  <div class="st-sec" id="st-veedel">${renderVeedel(c)}</div>
+  <div class="st-sec"><h3>${esc(t('stLast'))}</h3><ul>${last.map(r=>`<li><span class="t">${new Date(r.at).toLocaleDateString('de-DE')} · ${esc(t('mode_'+r.mode))} · ${fmtKm(r.d)} km · ${esc(fmtDur(r.s))}<small>${esc(t(r.m?'stMeasured':'stPlanned'))}${r.v&&r.v.length&&VEEDEL?' · '+esc(r.v.map(veedelName).join(', ')):''}</small></span><button data-run="${r.at}" aria-label="${esc(t('stDel'))}">✕</button></li>`).join('')}</ul>
+    <button class="linkbtn" id="st-reset">${esc(t('stReset'))}</button></div>`;
+  if(!VEEDEL)loadVeedel().then(v=>{if(v)$('#st-veedel').innerHTML=renderVeedel(compute())});
+}
+function renderBadges(c){
+  const n=Object.keys(c.earned).length;
+  return `<div class="st-sec"><h3>${esc(t('stBadges'))} · ${esc(t('stBadgesN',{n,m:BADGES.length}))}</h3><div class="badges">${BADGES.map(([id,e])=>{const [nm,how]=t('b_'+id),got=c.earned[id];
+    return `<div class="badge${got?'':' off'}" title="${esc(how)}"><span class="e" aria-hidden="true">${e}</span><b>${esc(nm)}</b>${esc(got?new Date(got).toLocaleDateString('de-DE'):how)}</div>`}).join('')}</div></div>`;
+}
+function renderGoals(){
+  const cnt={};Object.values(S.visited).forEach(v=>{if(v.ck)cnt[v.ck]=(cnt[v.ck]||0)+1});
+  return `<div class="st-sec"><h3>${esc(t('stGoals'))}</h3><div class="chips">${Object.keys(CATS).map(k=>`<span class="${cnt[k]?'':'zero'}">${esc(t('cat_'+k))} <b>${cnt[k]||0}</b></span>`).join('')}</div><p class="mute" style="margin-top:6px">${esc(t('stGoalsHint'))}</p></div>`;
+}
+function renderVeedel(c){
+  const n=Object.keys(c.veedel).length;
+  let h=`<h3>${esc(t('stVeedel'))}</h3><p style="margin:0 0 4px">${esc(t('stVeedelN',{n}))}</p><div class="bar"><i style="width:${n/86*100}%"></i></div>`;
+  if(!VEEDEL)return h+`<p class="mute">${esc(t('stVeedelHint'))}</p>`;
+  const got=VEEDEL.filter(v=>c.veedel[v.r]);
+  if(got.length)h+=`<div class="vlist">${got.map(v=>`<span class="on">${esc(v.n)}</span>`).join('')}</div>`;
+  h+=`<p class="mute" style="margin-top:6px">${esc(t('stVeedelHint'))}</p><details><summary class="mute">${esc(t('stVeedelAll'))}</summary>`;
+  for(const b in BEZ){const vs=VEEDEL.filter(v=>v.r[0]===b),k=vs.filter(v=>c.veedel[v.r]).length;
+    h+=`<div class="vbez">${esc(BEZ[b])} · ${k}/${vs.length}</div><div class="vlist">${vs.map(v=>`<span class="${c.veedel[v.r]?'on':''}">${esc(v.n)}</span>`).join('')}</div>`}
+  return h+'</details>';
+}
+$('#stats-body').addEventListener('change',e=>{if(e.target.id!=='wgoal')return;S.weekGoal=Math.min(500,Math.max(1,Math.round(+e.target.value)||10));persist();renderStats()});
+$('#stats-body').addEventListener('click',e=>{
+  const b=e.target.closest('[data-run]');
+  if(b){if(!confirm(t('stDelQ')))return;stats.runs=stats.runs.filter(r=>String(r.at)!==b.dataset.run);saveStats();renderStats();return}
+  if(e.target.id==='st-reset'){if(!confirm(t('stResetQ')))return;stats.runs=[];saveStats();renderStats()}
+});
+renderStats();
 
 /* ---------- GPX ---------- */
 $('#gpx').addEventListener('click',()=>{
@@ -768,7 +1026,7 @@ function startNav(){
   if(!navigator.geolocation){setStatus(t('geoUnsupported'),true);return}
   stopNav();
   const steps=buildNav(cur.legs,cur.roles);
-  nav={steps,idx:steps[0]&&steps[0].kind==='depart'?1:0,off:0,rr:0};
+  nav={steps,idx:steps[0]&&steps[0].kind==='depart'?1:0,off:0,rr:0,meas:0,last:null,t0:Date.now(),goalHit:false};
   $('#nav').hidden=false;
   if(innerWidth<=760){document.documentElement.style.setProperty('--mapH','62%');setTimeout(()=>map.invalidateSize(),60)}
   say(t('navGo'));renderNav(null);keepAwake();
@@ -777,6 +1035,8 @@ function startNav(){
 }
 function stopNav(){
   if(!nav)return;
+  // Vorzeitig beendet, aber schon ein Stück unterwegs? Dann zählt das gemessene Stück.
+  if(nav.meas>=300&&cur&&!cur.done)finishRun();
   if(nav.watch!=null)navigator.geolocation.clearWatch(nav.watch);
   try{nav.lock&&nav.lock.release()}catch(e){}
   nav=null;$('#nav').hidden=true;
@@ -786,6 +1046,11 @@ function stopNav(){
 function onPos(ll,acc){
   if(!nav)return;
   showMe(ll);map.panTo(ll);
+  // Strecke messen: nur genaue Punkte, kleine Wackler und GPS-Sprünge ignorieren
+  if(acc==null||acc<=30){
+    if(!nav.last)nav.last=ll;
+    else{const dd=dist(nav.last,ll);if(dd>=5){if(dd<150)nav.meas+=dd;nav.last=ll}}
+  }
   const th=TH();
   // Falls ein späteres Manöver schon näher ist (Abkürzung, GPS-Sprung), dorthin springen
   // (aber nie über die Ziel-Ansage hinweg)
@@ -804,7 +1069,8 @@ function onPos(ll,acc){
       const n2=nav.steps[nav.idx+1];
       if(s.kind==='turn'&&n2&&n2.kind==='turn'&&dist(s.ll,n2.ll)<th.pre*.6){txt+=', '+t('navThen',{dir:t('dirw')[n2.mod]||n2.mod});n2.pre=1}
       say(txt);nav.idx++;
-      if(s.kind==='arrive'&&s.role==='home'){renderNav(ll);const n=nav;setTimeout(()=>{if(nav===n)stopNav()},5000);return}
+      if(s.kind==='arrive'&&s.role==='goal')nav.goalHit=true;
+      if(s.kind==='arrive'&&s.role==='home'){renderNav(ll);const n=nav;setTimeout(()=>finishRun(),4500);setTimeout(()=>{if(nav===n)stopNav()},12000);return}
     }else if(d<th.pre&&!s.pre&&s.kind!=='arrive'){s.pre=1;say(instr(s,Math.max(10,Math.round(d/10)*10)))}
   }
   // Abseits der Route? Nach drei Messungen neu berechnen (höchstens alle 30 s)
@@ -853,7 +1119,7 @@ if(location.hostname==='localhost')window.__nav={spoken:[],pos:(a,b)=>onPos([a,b
 /* ---------- Sprache umschalten ---------- */
 $('#langs').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===S.lang)return;
   S.lang=b.dataset.lang;persist();applyLang();updateWhere();liveLabel();renderControls();renderWx();loadRhein();renderVisited();
-  if(cur)draw(false);if(nav)renderNav(meMk?[meMk.getLatLng().lat,meMk.getLatLng().lng]:null);setStatus('')});
+  if(cur)draw(false);if(nav)renderNav(meMk?[meMk.getLatLng().lat,meMk.getLatLng().lng]:null);renderStats();setStatus('')});
 
 /* letzte Runde wiederherstellen */
 if(S.last&&S.last.line){cur=S.last;draw(true)}
