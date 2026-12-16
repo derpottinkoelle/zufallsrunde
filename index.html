@@ -44,7 +44,13 @@ header{order:-3}#wx,#rhein{order:-2}
 #rhein{font-size:14px;color:var(--mute);margin:-8px 2px 0}
 #rhein.warn{color:var(--ink);font-weight:600;background:var(--card);border:1px solid #e4572e;border-radius:10px;padding:8px 12px;margin:0}
 .check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
-.check input{width:22px;height:22px;accent-color:var(--blue)}#go,#status,#result{order:-1}
+.check input{width:22px;height:22px;accent-color:var(--blue)}#gobox,#status,#result{order:-1}
+#help{order:-2;padding:10px 16px}
+#help summary{font-size:17px}
+#help ol{margin:8px 0 2px;padding-left:22px;list-style:decimal}
+#help li{display:list-item;border:0;padding:4px 0;font-size:15px;line-height:1.4}
+#go-sub{margin-top:6px;font-size:13px}
+.help{font-size:13px;margin:-2px 0 10px}
 #wx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:15px}
 #wx .ic{font-size:30px;line-height:1}
 #wx b{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:24px}
@@ -133,7 +139,20 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 <p class="mute" style="margin-top:6px" data-t="noSel">Ohne Auswahl gibt es eine reine Zufallsrunde ohne Ziel.</p>
 </div>
 
-<button class="go" id="go" data-t="go">Ziel ziehen und Runde planen</button>
+<details class="card" id="help">
+<summary data-t="helpH">❓ So geht’s</summary>
+<ol>
+<li data-t="helpS1"></li>
+<li data-t="helpS2"></li>
+<li data-t="helpS3"></li>
+<li data-t="helpS4"></li>
+</ol>
+</details>
+
+<div id="gobox">
+<button class="go" id="go" data-t="go" data-ta="title:goSub">Zufällige Runde planen</button>
+<p class="mute" id="go-sub" data-t="goSub"></p>
+</div>
 <div id="status" aria-live="polite"></div>
 
 <div class="card" id="result" hidden>
@@ -148,13 +167,15 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 <div><b id="r-goal"></b><span data-t="toGoal">bis zum Ziel</span></div>
 </div>
 <div class="row" style="margin-bottom:8px">
-<button class="pri" id="navgo" data-t="navStart">Navigation starten</button>
-<a class="sec btnlink" id="gmaps" target="_blank" rel="noopener" data-t="navGmaps">In Google Maps navigieren</a>
+<button class="pri" id="navgo" data-t="navStart" data-ta="title:navStartTip">Navigation starten</button>
+<a class="sec btnlink" id="gmaps" target="_blank" rel="noopener" data-t="navGmaps" data-ta="title:navGmapsTip">In Google Maps navigieren</a>
 </div>
+<p class="mute help" data-t="navHelp"></p>
 <div class="row">
-<button class="sec" id="again" data-t="again">Andere Runde</button>
-<button class="sec" id="other" data-t="other">Anderes Ziel</button>
+<button class="sec" id="again" data-t="again" data-ta="title:againTip">Andere Runde</button>
+<button class="sec" id="other" data-t="other" data-ta="title:otherTip">Anderes Ziel</button>
 </div>
+<p class="mute help" data-t="againHelp"></p>
 <div class="row" style="margin-top:8px">
 <button class="sec" id="visit">Ziel besucht ✓</button>
 <button class="sec" id="gpx" data-t="gpx">GPX speichern</button>
@@ -207,7 +228,17 @@ const T={
 de:{
  appName:'Zufallsrunde',mapLabel:'Karte',gripLabel:'Kartengröße ändern: ziehen oder antippen',modeLabel:'Fortbewegung',btnFoot:'Zu Fuß',btnBike:'Mit dem Rad',
  hTime:'Wie viel Zeit habt ihr?',ownTime:'Eigene Zeit',minutes:'Minuten',hGoal:'Was darf das Ziel sein?',
- noSel:'Ohne Auswahl gibt es eine reine Zufallsrunde ohne Ziel.',go:'Ziel ziehen und Runde planen',
+ noSel:'Ohne Auswahl gibt es eine reine Zufallsrunde ohne Ziel.',go:'🎲 Zufällige Runde planen',
+ goSub:'Lost ein Ziel in der Nähe aus und plant den Weg hin und auf anderem Weg zurück. Zeit und Zielart stellt ihr weiter unten ein.',
+ helpH:'❓ So geht’s',
+ helpS1:'Weiter unten auswählen: zu Fuß oder mit dem Rad, wie viel Zeit ihr habt und welche Art Ziel (z. B. Park oder Café).',
+ helpS2:'Einmalig unter „Start und Standort“ festlegen, wo die Runde beginnt. Sonst startet sie in Köln-Mitte.',
+ helpS3:'Den gelben Knopf „Zufällige Runde planen“ tippen. Die Runde erscheint auf der Karte.',
+ helpS4:'„Navigation starten“ tippen und loslegen. Gefällt euch das Ziel nicht, tippt „Anderes Ziel“.',
+ navHelp:'Navigation starten: Pfeil und Ansagen hier in der App, die App muss dafür offen bleiben. Google Maps: funktioniert auch bei gesperrtem Handy.',
+ navStartTip:'Pfeil und Sprachansagen in dieser App (App offen lassen)',navGmapsTip:'Runde an Google Maps übergeben, Ansagen auch bei gesperrtem Handy',
+ againTip:'Gleiches Ziel, anderer Weg',otherTip:'Neues Ziel auslosen',
+ againHelp:'Andere Runde: gleiches Ziel, neuer Weg. Anderes Ziel: neues Ziel auslosen.',
  km:'Kilometer',minApprox:'Minuten ca.',toGoal:'bis zum Ziel',again:'Andere Runde',other:'Anderes Ziel',
  visit:'Ziel besucht ✓',visited:'Schon besucht',gpx:'GPX speichern',hStart:'Start und Standort',
  pick:'Start auf Karte setzen',here:'Mein Standort als Start',liveOn:'Live-Standort anzeigen',liveOff:'Live-Standort aus',
@@ -245,7 +276,17 @@ de:{
 ksh:{
  appName:'Zofallsrund',mapLabel:'Kaat',gripLabel:'Kaat jrößer oder kleiner trecke',modeLabel:'Wie ehr ungerwähs sid',btnFoot:'Zo Foß',btnBike:'Met dem Rad',
  hTime:'Wie vill Zigg hätt ehr?',ownTime:'Eije Zigg',minutes:'Minutte',hGoal:'Wat darf et Ziel sin?',
- noSel:'Ohne Uswahl jitt et en Zofallsrund ohne Ziel.',go:'Loss jonn – Ziel trecke!',
+ noSel:'Ohne Uswahl jitt et en Zofallsrund ohne Ziel.',go:'🎲 Zofällije Rund plane',
+ goSub:'Lost e Ziel en dr Nöh us un plant dr Wääch hin un op nem andere Wääch zeröck. Zigg un Zielaat stellt ehr wigger unge en.',
+ helpH:'❓ Esu jeiht dat',
+ helpS1:'Wigger unge ussöke: zo Foß oder met dem Rad, wie vill Zigg ehr hätt un wat för e Ziel (z. B. Park oder Café).',
+ helpS2:'Eimol unger „Start un Standort“ fasslääje, wo de Rund aanfängk. Söns fängk se en Kölle-Medde aan.',
+ helpS3:'Dä jääle Knopp „Zofällije Rund plane“ dröcke. De Rund kütt dann op de Kaat.',
+ helpS4:'„Navi aanmaache“ dröcke un loss jonn. Jefällt üch dat Ziel nit, dröckt „Ander Ziel“.',
+ navHelp:'Navi aanmaache: Pfeil un Aansage hee en dr App, de App muss dobei op blieve. Google Maps: jeiht och, wann et Handy jesperrt es.',
+ navStartTip:'Pfeil un Aansage en dr App (App op looße)',navGmapsTip:'Rund an Google Maps jevve, Aansage och met jesperrtem Handy',
+ againTip:'Et selve Ziel, ne andere Wääch',otherTip:'Neu Ziel uslose',
+ againHelp:'Ander Rund: et selve Ziel, ne neue Wääch. Ander Ziel: neu Ziel uslose.',
  km:'Kilometer',minApprox:'Minutte ungefähr',toGoal:'bes nohm Ziel',again:'Ander Rund',other:'Ander Ziel',
  visit:'Wor ich ald ✓',visited:'Wor ich ald',gpx:'GPX speichere',hStart:'Start un Standort',
  pick:'Start op de Kaat setze',here:'Wo ich ben, als Start',liveOn:'Live zeije, wo ich ben',liveOff:'Live-Standort us',
@@ -464,9 +505,9 @@ async function route(pts){
     // Abbiegehinweise je Teilstück (Start→Ziel, Ziel→Umweg, Umweg→Start) für die Navigation
     legs:(rt.legs||[]).map(l=>(l.steps||[]).map(s=>({ll:[+s.maneuver.location[1].toFixed(6),+s.maneuver.location[0].toFixed(6)],type:s.maneuver.type,mod:s.maneuver.modifier||'',exit:s.maneuver.exit||0,name:s.name||''})))};
 }
-function loopVia(start,goal,scale){
+function loopVia(start,goal,scale,side){
   const d=dist(start,goal),b=bearing(start,goal);
-  return dest(start,b+(Math.random()<.5?-1:1)*rnd(50,85),d*rnd(.55,.8)*scale);
+  return dest(start,b+side*rnd(50,85),d*rnd(.55,.8)*scale);
 }
 
 let cur=null,busy=false;
@@ -486,15 +527,21 @@ async function plan(keepGoal){
     }
     if(!goal)goal={id:null,ll:dest(start,rnd(0,360),r*.85),name:'',ck:'none'};
     setStatus(t('planning'));
-    let best=null,scale=1;
-    for(let i=0;i<3;i++){
+    let best=null,scale=1,vs=1,side=Math.random()<.5?-1:1;
+    for(let i=0;i<(goal.id?4:3);i++){
       const g=goal.id?goal.ll:dest(start,bearing(start,goal.ll),dist(start,goal.ll)*scale);
-      const via=loopVia(start,g,1);
+      const via=loopVia(start,g,vs,side);
       const rt=await route([start,g,via,start]);
       const off=Math.abs(rt.dist-want)/want;
       if(!best||off<best.off)best={...rt,off,g,via};
       if(off<.2)break;
-      if(goal.id){if(rt.dist<want)continue;break}   // mit Ziel: nur Rückweg variieren
+      if(goal.id){
+        // Mit Ziel nur den Rückweg ändern: viel zu lang (z. B. Umweg-Punkt hinter dem Rhein)
+        // → andere Seite probieren, sonst den Umweg größer oder kleiner machen
+        if(rt.dist>want*1.6)side=-side;
+        else vs=Math.min(2.5,Math.max(.4,vs*Math.sqrt(want/rt.dist)));
+        continue;
+      }
       scale*=Math.sqrt(want/rt.dist);
     }
     if(!goal.id)goal.ll=best.g;
@@ -581,6 +628,9 @@ async function loadRhein(){
     el.textContent=txt;el.classList.toggle('warn',high||veryHigh);el.hidden=false;
   }catch(e){el.textContent=t('rheinErr');el.classList.remove('warn');el.hidden=false}
 }
+// Kurzanleitung: beim ersten Mal aufgeklappt, danach wie zuletzt eingestellt
+$('#help').open=!S.helpSeen;
+$('#help').addEventListener('toggle',()=>{S.helpSeen=!$('#help').open;persist()});
 $('#opt-rhein').checked=!!S.rhein;
 $('#opt-rhein').addEventListener('change',e=>{S.rhein=e.target.checked;persist();loadRhein()});
 loadRhein();setInterval(loadRhein,30*60000);
