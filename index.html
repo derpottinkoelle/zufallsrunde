@@ -7,9 +7,15 @@
 <meta name="apple-mobile-web-app-title" content="Zufallsrunde">
 <meta name="theme-color" content="#1f4e9c">
 <title>Zufallsrunde</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style>
+/* Schriften liegen lokal im Ordner fonts (keine Daten an Google). Lizenz: SIL Open Font License */
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/barlow-400.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/barlow-500.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/barlow-600.woff2") format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/barlow-semi-condensed-600.woff2") format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/barlow-semi-condensed-700.woff2") format("woff2")}
+</style><style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0d1422);--card:light-dark(#fff,#16203a);--ink:light-dark(#0f1a2e,#e9eef8);--mute:light-dark(#55627a,#9aa7c0);--line:light-dark(#dde3ee,#26324f);--blue:#1f4e9c;--sun:#ffd23f;--route:#e4572e}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -252,8 +258,8 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 <p class="mute" style="margin-top:6px"><a href="../impressum/">Impressum</a> · <a href="../datenschutz/#zufallsrunde">Datenschutz</a></p>
 </aside>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet-rotate@0.6.2/dist/leaflet-rotate.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/leaflet-rotate.js"></script>
 <script>
 {
 /* ---------- Grundlagen ---------- */
