@@ -24,6 +24,8 @@ h1,h2,.big{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-
 #panel{overflow-y:auto;padding:20px max(16px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;border-right:1px solid var(--line)}
 #map{height:100%;background:#dfe6ee}
 #grip{display:none}
+#recenter{position:absolute;z-index:1000;left:12px;bottom:14px;min-height:48px;padding:0 18px;border:0;border-radius:24px;background:var(--blue);color:#fff;font:600 16px Barlow,system-ui,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.4)}
+#recenter[hidden]{display:none}
 .btnlink{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;text-decoration:none;flex:1 1 auto}
 /* Navigation: Leiste über der Karte */
 #nav{position:fixed;z-index:1000;top:0;left:400px;right:0;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--blue);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3)}
@@ -96,7 +98,7 @@ figcaption a{color:inherit}
 #r-wind{font-size:15px;margin:0 0 12px;font-weight:600}
 #status:empty{display:none}
 header{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-h1{font-size:32px;color:var(--blue)}
+h1{font-size:32px;color:var(--blue);flex:none}
 @media(prefers-color-scheme:dark){h1{color:#8fb3f5}}
 h2{font-size:20px;margin-bottom:8px}
 .mute{color:var(--mute);font-size:14px;margin:0}
@@ -140,7 +142,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 </style>
 </head>
 <body>
-<div id="map" data-ta="aria-label:mapLabel" aria-label="Karte"></div>
+<div id="map" data-ta="aria-label:mapLabel" aria-label="Karte"><button id="recenter" type="button" hidden data-t="recenter">◎ Zurück zu mir</button></div>
 <div id="nav" hidden aria-live="polite">
 <div class="nav-main">
 <svg id="nav-arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 41 25H30v20H18V25H7Z" fill="currentColor"/></svg>
@@ -311,7 +313,7 @@ de:{
  rheinVeryHigh:' · Hochwasser: Uferwege sind wahrscheinlich teilweise überflutet.',rheinHigh:' · Erhöhter Wasserstand: Wege direkt am Ufer können stellenweise unter Wasser stehen.',
  rheinLow:' · Niedrigwasser',rheinNormal:' · normaler Wasserstand',rheinErr:'Rheinpegel gerade nicht abrufbar.',
  capOsm:'Foto aus OpenStreetMap',capCommons:'Foto: Wikimedia Commons',capWiki:'Foto: Wikipedia',capNear:'Foto aus der Nähe (Wikimedia Commons)',
- navStart:'Navigation starten',navGmaps:'In Google Maps navigieren',navEnd:'Beenden',voiceOn:'🔊 Ansage an',voiceOff:'🔇 Ansage aus',rotOn:'🧭 Karte dreht mit',rotOff:'🧭 Norden oben',
+ navStart:'Navigation starten',navGmaps:'In Google Maps navigieren',navEnd:'Beenden',voiceOn:'🔊 Ansage an',voiceOff:'🔇 Ansage aus',recenter:'◎ Zurück zu mir',navFollow:'Dem Weg folgen, dann {x}',navToGoal:'Dem Weg folgen bis zum Ziel',navToHome:'Dem Weg folgen bis zum Start',rotOn:'🧭 Karte dreht mit',rotOff:'🧭 Norden oben',
  navOld:'Für die Navigation diese Runde bitte einmal neu planen.',navWait:'Warte auf GPS …',navAwake:'Das Display bleibt an, solange die Navigation läuft.',
  navIn:'In {d} Metern',navNow:'Jetzt',navGo:'Navigation läuft. Los geht’s!',navTurn:'{dir} abbiegen',navRound:'im Kreisverkehr die {n}. Ausfahrt nehmen',navUturn:'wenden',
  navStraight:'Geradeaus weiter',navAtGoal:'Ziel erreicht: {n}. Jetzt geht es auf anderem Weg zurück.',navHalf:'Halbzeit! Jetzt geht es zurück.',navHome:'Zurück am Start. Schöne Runde!',
@@ -378,7 +380,7 @@ ksh:{
  rheinVeryHigh:' · Huhwasser: De Wääch am Ufer stonn wahrscheinlich deils unger Wasser.',rheinHigh:' · Dä Rhing es jet höher: Wääch direk am Ufer künnte stellewies nass sin.',
  rheinLow:' · winnich Wasser',rheinNormal:' · normale Wasserstand',rheinErr:'Rheinpegel jrad nit ze krije.',
  capOsm:'Foto us OpenStreetMap',capCommons:'Foto: Wikimedia Commons',capWiki:'Foto: Wikipedia',capNear:'Foto us dr Nöh (Wikimedia Commons)',
- navStart:'Navi aanmaache',navGmaps:'En Google Maps navijeere',navEnd:'Ophüre',voiceOn:'🔊 Aansage aan',voiceOff:'🔇 Aansage us',rotOn:'🧭 Kaat dräht met',rotOff:'🧭 Norde bovve',
+ navStart:'Navi aanmaache',navGmaps:'En Google Maps navijeere',navEnd:'Ophüre',voiceOn:'🔊 Aansage aan',voiceOff:'🔇 Aansage us',recenter:'◎ Widder zo mir',navFollow:'Dem Wääch noh, dann {x}',navToGoal:'Dem Wääch noh bes zom Ziel',navToHome:'Dem Wääch noh bes zom Start',rotOn:'🧭 Kaat dräht met',rotOff:'🧭 Norde bovve',
  navOld:'För et Navi de Rund bitte eimol neu plane.',navWait:'Waade op GPS …',navAwake:'Dä Bildschirm bliev aan, solang et Navi läuf.',
  navIn:'En {d} Meter',navNow:'Jetz',navGo:'Et Navi läuf. Loss jonn!',navTurn:'{dir} afbeeje',navRound:'em Kreisverkehr de {n}. Usfahrt nemme',navUturn:'ömdriehe',
  navStraight:'Jradus wigger',navAtGoal:'Ehr sid am Ziel: {n}. Jetz jeiht et op nem andere Wääch zeröck.',navHalf:'Halv Zigg! Jetz jeiht et zeröck.',navHome:'Widder am Start. Dat wor en schön Rund!',
@@ -588,7 +590,7 @@ async function route(pts){
   const rt=j.routes[0];
   return {dist:rt.distance,line:rt.geometry.coordinates.map(c=>[c[1],c[0]]),
     // Abbiegehinweise je Teilstück (Start→Ziel, Ziel→Umweg, Umweg→Start) für die Navigation
-    legs:(rt.legs||[]).map(l=>(l.steps||[]).map(s=>({ll:[+s.maneuver.location[1].toFixed(6),+s.maneuver.location[0].toFixed(6)],type:s.maneuver.type,mod:s.maneuver.modifier||'',exit:s.maneuver.exit||0,name:s.name||''})))};
+    legs:(rt.legs||[]).map(l=>(l.steps||[]).map(s=>({ll:[+s.maneuver.location[1].toFixed(6),+s.maneuver.location[0].toFixed(6)],type:s.maneuver.type,mod:s.maneuver.modifier||'',exit:s.maneuver.exit||0,name:s.name||'',d:s.distance})))};
 }
 function loopVia(start,goal,scale,side){
   const d=dist(start,goal),b=bearing(start,goal);
@@ -987,12 +989,41 @@ const ANG={straight:0,'slight right':45,right:90,'sharp right':135,uturn:180,'sl
 const TURNISH=/^(left|right|sharp left|sharp right|slight left|slight right|uturn)$/;
 let nav=null;
 if(S.voice===undefined)S.voice=true;
-// Nur Manöver, bei denen man wirklich etwas tun muss; der Umweg-Punkt bleibt stumm
-function buildNav(legs,roles){
-  const out=[];
+/* Strecke als Weg-Kilometer: cum[i] = Meter vom Start bis Punkt i */
+function lineCum(line){const c=[0];for(let i=1;i<line.length;i++)c.push(c[i-1]+dist(line[i-1],line[i]));return c}
+function pointAt(line,cum,m){
+  m=Math.max(0,Math.min(cum[cum.length-1],m));let i=1;while(i<cum.length-1&&cum[i]<m)i++;
+  const l=cum[i]-cum[i-1],u=l?(m-cum[i-1])/l:0,a=line[i-1],b=line[i];return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+}
+// Richtungsänderung der Strecke an einer Stelle (−180…180, rechts positiv)
+function bendAt(line,cum,m){
+  const p=pointAt(line,cum,m);
+  return ((bearing(p,pointAt(line,cum,m+12))-bearing(pointAt(line,cum,m-12),p)+540)%360)-180;
+}
+// Nur Manöver, bei denen man wirklich etwas tun muss; der Umweg-Punkt bleibt stumm.
+// Jedes Manöver bekommt mit „at“ seine Lage in Metern entlang der Strecke.
+function buildNav(legs,roles,line,cum){
+  const out=[];let vi=0,exp=0;
+  const locate=s=>{
+    // passender Streckenpunkt ab dem vorigen Manöver; bei Schleifen der zur Wegstrecke passende
+    let best=-1,bc=Infinity,near=vi,nd=Infinity;
+    for(let i=vi;i<line.length;i++){
+      const d=dist(line[i],s.ll);if(d<nd){nd=d;near=i}
+      if(d<3){const c=exp==null?i-vi:Math.abs(cum[i]-exp);if(c<bc){bc=c;best=i}}
+    }
+    vi=best>=0?best:near;exp=s.d==null?null:cum[vi]+s.d;return cum[vi];
+  };
   legs.forEach((steps,li)=>steps.forEach(s=>{
-    const role=roles[li],x={...s,leg:li,role};
-    if(s.type==='depart'){if(li===0)out.push({...x,kind:'depart'});return}
+    const role=roles[li],x={...s,leg:li,role,at:locate(s)};
+    if(s.type==='depart'){
+      if(li===0)out.push({...x,kind:'depart'});
+      else if(roles[li-1]==='via'){
+        // Am stummen Umweg-Punkt trotzdem Bescheid sagen, wenn der Weg dort abknickt oder umkehrt
+        const b=bendAt(line,cum,x.at),a=Math.abs(b),side=b<0?'left':'right';
+        if(a>50)out.push({...x,kind:'turn',mod:a>150?'uturn':a>115?'sharp '+side:side});
+      }
+      return;
+    }
     if(s.type==='arrive'){if(role!=='via')out.push({...x,kind:'arrive'});return}
     if(/^(roundabout|rotary|roundabout turn)$/.test(s.type)){out.push({...x,kind:'round'});return}
     if(/^exit /.test(s.type))return;
@@ -1000,9 +1031,8 @@ function buildNav(legs,roles){
     if((s.type==='new name'||s.type==='continue')&&TURNISH.test(s.mod)&&!/^slight/.test(s.mod))out.push({...x,kind:'turn'});
   }));
   // Wenden direkt nach dem Ziel ist überflüssig: „Jetzt geht es zurück“ sagt das schon
-  return out.filter((s,i)=>!(s.mod==='uturn'&&i>0&&out[i-1].kind==='arrive'&&dist(s.ll,out[i-1].ll)<60));
-}
-function core(s){
+  return out.filter((s,i)=>!(s.mod==='uturn'&&i>0&&out[i-1].kind==='arrive'&&s.at-out[i-1].at<60));
+}function core(s){
   if(!s)return t('navStraight');
   if(s.kind==='arrive')return s.role==='goal'?(cur.goal.id?t('navAtGoal',{n:goalName(cur.goal)}):t('navHalf')):t('navHome');
   if(s.kind==='depart')return t('navGo');
@@ -1023,16 +1053,23 @@ function say(text){
     const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}
 }
 const TH=()=>cur&&cur.mode==='bike'?{pre:150,now:35,off:70}:{pre:60,now:20,off:45};
-function distToLine(p,line){
-  const kx=111320*Math.cos(rad(p[0])),ky=110540;let best=Infinity;
+/* Wo auf der Strecke bin ich? Sucht rund um den bisherigen Fortschritt, damit Hin- und Rückweg
+   auf derselben Straße nicht verwechselt werden. Liefert {at: Meter ab Start, off: Meter daneben}. */
+function matchLine(p,from,to,expect){
+  const line=cur.line,cum=nav.cum,kx=111320*Math.cos(rad(p[0])),ky=110540;let best=null;
+  // Gehrichtung entgegen der Strecke? Dann ist es eher das andere Teilstück (hin statt zurück)
+  const hd=myHd!=null&&Date.now()-lastMove<8000?myHd:null;
   for(let i=1;i<line.length;i++){
+    if(cum[i]<from||cum[i-1]>to)continue;
     const ax=(line[i-1][1]-p[1])*kx,ay=(line[i-1][0]-p[0])*ky,bx=(line[i][1]-p[1])*kx,by=(line[i][0]-p[0])*ky;
-    const dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy;let u=l2?-(ax*dx+ay*dy)/l2:0;u=Math.max(0,Math.min(1,u));
-    const d=Math.hypot(ax+u*dx,ay+u*dy);if(d<best)best=d;
+    const dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy,l=cum[i]-cum[i-1];
+    let u=l2?-(ax*dx+ay*dy)/l2:0;
+    u=Math.max(0,Math.min(1,u));if(l)u=Math.max((from-cum[i-1])/l,Math.min((to-cum[i-1])/l,u));
+    const off=Math.hypot(ax+u*dx,ay+u*dy),at=cum[i-1]+u*l,cost=off+Math.abs(at-expect)*.1+(hd!=null&&l>3&&Math.abs(((bearing(line[i-1],line[i])-hd+540)%360)-180)>120?20:0);
+    if(!best||cost<best.cost)best={at,off,cost};
   }
   return best;
-}
-/* Gehrichtung: aus der GPS-Richtung bzw. den letzten Positionen; im Stehen vom Kompass */
+}/* Gehrichtung: aus der GPS-Richtung bzw. den letzten Positionen; im Stehen vom Kompass */
 let myHd=null,hdPt=null,lastMove=0,compassHd=null,compassOn=false;
 function trackHeading(ll,c){
   if(c&&c.heading!=null&&isFinite(c.heading)&&(c.speed==null||c.speed>.6)){myHd=c.heading;lastMove=Date.now();hdPt=ll;return}
@@ -1052,10 +1089,10 @@ function startCompass(){
 let lastBear=0;
 function applyHeading(){
   const h=curHd();
-  if(nav&&S.rotMap&&h!=null){
+  if(nav&&nav.follow&&S.rotMap&&h!=null){
     // Karte in Gehrichtung drehen, aber nicht bei jedem kleinen Zittern
     const want=(360-h)%360,diff=Math.abs(((want-lastBear+540)%360)-180);
-    if(diff>8){lastBear=want;map.setBearing(want)}
+    if(diff>8){lastBear=want;map._stop();map.setBearing(want);if(meMk)centerMe(false)}
   }
   const el=meMk&&meMk.getElement()&&meMk.getElement().querySelector('.me');
   if(!el)return;
@@ -1072,13 +1109,36 @@ function showMe(ll,c){
   else meMk.setLatLng(ll);
   applyHeading();
 }
+/* Karte folgt der Position, bis jemand sie mit den Fingern bewegt. Dann bleibt sie stehen,
+   bis „Zurück zu mir“ getippt wird. */
+function centerMe(animate){
+  if(!nav||!meMk)return;map._stop();
+  const box=$('#map').getBoundingClientRect(),top=Math.max(0,$('#nav').getBoundingClientRect().bottom-box.top),sz=map.getSize();
+  // im sichtbaren Teil unter der Navi-Leiste, etwas tiefer als die Mitte: so sieht man, was kommt
+  const by=map.latLngToContainerPoint(meMk.getLatLng()).subtract(L.point(sz.x/2,top+(sz.y-top)*.62)).round();
+  if(Math.abs(by.x)+Math.abs(by.y)>2)map.panBy(by,animate?{}:{animate:false});
+}
+function setFollow(on){
+  if(!nav)return;
+  if(!on&&nav.follow)map._stop();   // laufende Kartenbewegung sofort anhalten
+  nav.follow=on;$('#recenter').hidden=on;
+  if(on&&meMk){
+    const z=cur.mode==='bike'?16:17;if(map.getZoom()<z)map.setView(meMk.getLatLng(),z,{animate:false});
+    lastBear=map.getBearing();applyHeading();centerMe(false);
+  }
+}
+map.on('dragstart',()=>setFollow(false));
+$('#map').addEventListener('touchstart',e=>{if(e.touches.length>1)setFollow(false)},{passive:true,capture:true});
+$('#map').addEventListener('wheel',()=>setFollow(false),{passive:true,capture:true});
+L.DomEvent.disableClickPropagation($('#recenter'));
+$('#recenter').addEventListener('click',()=>setFollow(true));
 function renderNav(ll){
   if(!nav)return;
-  const s=nav.steps[nav.idx];
-  $('#nav-arrow').style.transform=`rotate(${s&&s.kind!=='arrive'?(ANG[s.mod]||0):0}deg)`;
-  $('#nav-text').textContent=s?cap1(core(s)):t('navStraight');
-  $('#nav-dist').textContent=!ll?t('navWait'):s?fmtM(dist(ll,s.ll)):'';
-  const v=$('#nav-voice');v.textContent=t(S.voice?'voiceOn':'voiceOff');v.setAttribute('aria-pressed',S.voice);
+  const s=nav.steps[nav.idx],d=s?Math.max(0,s.at-nav.prog):0,far=!!ll&&!!s&&d>TH().pre*1.5;
+  // Noch weit weg: erst mal dem Weg folgen, das nächste Manöver steht dahinter
+  $('#nav-arrow').style.transform=`rotate(${s&&s.kind!=='arrive'&&!far?(ANG[s.mod]||0):0}deg)`;
+  $('#nav-text').textContent=!s?t('navStraight'):far?t(s.kind==='arrive'?(s.role==='goal'?'navToGoal':'navToHome'):'navFollow',{x:core(s)}):cap1(core(s));
+  $('#nav-dist').textContent=!ll?t('navWait'):s?(d<10?t('navNow'):fmtM(d)):'';  const v=$('#nav-voice');v.textContent=t(S.voice?'voiceOn':'voiceOff');v.setAttribute('aria-pressed',S.voice);
   const r=$('#nav-rot');r.textContent=t(S.rotMap?'rotOn':'rotOff');r.setAttribute('aria-pressed',!!S.rotMap);
 }
 async function keepAwake(){try{if(nav&&'wakeLock' in navigator&&document.visibilityState==='visible')nav.lock=await navigator.wakeLock.request('screen')}catch(e){}}
@@ -1087,8 +1147,8 @@ function startNav(){
   if(!cur||!cur.legs||!cur.wps){setStatus(t('navOld'),false,true);return}
   if(!navigator.geolocation){setStatus(t('geoUnsupported'),true);return}
   stopNav();audioMix();startCompass();
-  const steps=buildNav(cur.legs,cur.roles);
-  nav={steps,idx:steps[0]&&steps[0].kind==='depart'?1:0,off:0,rr:0,meas:0,last:null,t0:Date.now(),goalHit:false};
+  const cum=lineCum(cur.line),steps=buildNav(cur.legs,cur.roles,cur.line,cum);
+  nav={cum,prog:0,maxProg:0,pos:null,follow:true,steps,idx:steps[0]&&steps[0].kind==='depart'?1:0,off:0,rr:0,meas:0,last:null,t0:Date.now(),goalHit:false};
   $('#nav').hidden=false;
   if(innerWidth<=760){document.documentElement.style.setProperty('--mapH','62%');setTimeout(()=>map.invalidateSize(),60)}
   say(t('navGo'));renderNav(null);keepAwake();
@@ -1101,47 +1161,56 @@ function stopNav(){
   if(nav.meas>=300&&cur&&!cur.done)finishRun();
   if(nav.watch!=null)navigator.geolocation.clearWatch(nav.watch);
   try{nav.lock&&nav.lock.release()}catch(e){}
-  nav=null;$('#nav').hidden=true;
+  nav=null;$('#nav').hidden=true;$('#recenter').hidden=true;
   try{speechSynthesis.cancel()}catch(e){}
   if(S.rotMap){lastBear=0;map.setBearing(0)}
   document.documentElement.style.setProperty('--mapH',(S.mapH||40)+'%');setTimeout(()=>map.invalidateSize(),60);
 }
 function onPos(ll,acc,coords){
   if(!nav)return;
-  showMe(ll,coords);map.panTo(ll);
+  const first=!nav.pos&&!nav.seen;nav.seen=true;
+  showMe(ll,coords);if(first&&nav.follow)setFollow(true);else if(nav.follow)centerMe(true);
   // Strecke messen: nur genaue Punkte, kleine Wackler und GPS-Sprünge ignorieren
   if(acc==null||acc<=30){
     if(!nav.last)nav.last=ll;
     else{const dd=dist(nav.last,ll);if(dd>=5){if(dd<150)nav.meas+=dd;nav.last=ll}}
   }
   const th=TH();
-  // Falls ein späteres Manöver schon näher ist (Abkürzung, GPS-Sprung), dorthin springen
-  // (aber nie über die Ziel-Ansage hinweg)
-  for(let k=nav.idx+1;k<Math.min(nav.idx+4,nav.steps.length);k++){
-    if(dist(ll,nav.steps[k].ll)<th.now){
-      const arr=nav.steps.slice(nav.idx,k).findIndex(x=>x.kind==='arrive');
-      nav.idx=arr>=0?nav.idx+arr:k;break;
+  if(acc!=null&&acc>60){renderNav(ll);return}   // zu ungenau, um etwas daraus abzuleiten
+  // Fortschritt entlang der Strecke bestimmen
+  const moved=nav.pos?dist(nav.pos,ll):0,total=nav.cum[nav.cum.length-1];
+  const goalStep=nav.steps.slice(nav.idx).find(x=>x.kind==='arrive'),limit=goalStep?goalStep.at:total;
+  let m=matchLine(ll,Math.max(0,nav.maxProg-40),Math.min(total,nav.prog+moved*1.5+100),nav.prog+moved);
+  if(!m||m.off>th.off){
+    // Abkürzung genommen? Weiter vorn auf der Strecke suchen, aber nicht über das Ziel hinweg
+    const f=matchLine(ll,nav.prog,limit,nav.prog);if(f&&f.off<th.off*.6)m=f;
+  }
+  nav.pos=ll;
+  const onRoute=!!m&&m.off<=th.off;
+  if(onRoute){nav.prog=m.at;nav.maxProg=Math.max(nav.maxProg,m.at);nav.off=0}
+  else if(++nav.off>=3&&Date.now()-nav.rr>30000){nav.rr=Date.now();nav.off=0;reroute(ll)}
+  if(onRoute){
+    // Manöver, die hinter uns liegen, abhaken
+    let s;
+    while((s=nav.steps[nav.idx])&&s.at-nav.prog<-5){
+      if(s.kind==='arrive'&&!s.said&&dist(ll,s.ll)<100){say(core(s));if(s.role==='goal')nav.goalHit=true}
+      nav.idx++;
+    }
+    if(s){
+      const d=s.at-nav.prog;
+      if(d<th.now&&!s.said){
+        s.said=s.pre=1;let txt=instr(s,0);
+        // Kurz danach schon das nächste Abbiegen? Dann gleich mit ansagen.
+        const n2=nav.steps[nav.idx+1];
+        if(s.kind==='turn'&&n2&&n2.kind==='turn'&&n2.at-s.at<th.pre*.6){txt+=', '+t('navThen',{dir:t('dirw')[n2.mod]||n2.mod});n2.pre=1}
+        say(txt);
+        if(s.kind==='arrive'&&s.role==='goal')nav.goalHit=true;
+        if(s.kind==='arrive'&&s.role==='home'){renderNav(ll);const n=nav;setTimeout(()=>finishRun(),4500);setTimeout(()=>{if(nav===n)stopNav()},12000);return}
+      }else if(d<th.pre&&!s.pre&&s.kind!=='arrive'){s.pre=1;say(instr(s,Math.max(10,Math.round(d/10)*10)))}
     }
   }
-  const s=nav.steps[nav.idx];
-  if(s){
-    const d=dist(ll,s.ll);
-    if(d<th.now){
-      let txt=instr(s,0);
-      // Kurz danach schon das nächste Abbiegen? Dann gleich mit ansagen.
-      const n2=nav.steps[nav.idx+1];
-      if(s.kind==='turn'&&n2&&n2.kind==='turn'&&dist(s.ll,n2.ll)<th.pre*.6){txt+=', '+t('navThen',{dir:t('dirw')[n2.mod]||n2.mod});n2.pre=1}
-      say(txt);nav.idx++;
-      if(s.kind==='arrive'&&s.role==='goal')nav.goalHit=true;
-      if(s.kind==='arrive'&&s.role==='home'){renderNav(ll);const n=nav;setTimeout(()=>finishRun(),4500);setTimeout(()=>{if(nav===n)stopNav()},12000);return}
-    }else if(d<th.pre&&!s.pre&&s.kind!=='arrive'){s.pre=1;say(instr(s,Math.max(10,Math.round(d/10)*10)))}
-  }
-  // Abseits der Route? Nach drei Messungen neu berechnen (höchstens alle 30 s)
-  if((acc||0)<50&&distToLine(ll,cur.line)>th.off){if(++nav.off>=3&&Date.now()-nav.rr>30000){nav.rr=Date.now();nav.off=0;reroute(ll)}}
-  else nav.off=0;
   renderNav(ll);
-}
-async function reroute(ll){
+}async function reroute(ll){
   const s=nav.steps[nav.idx],leg=s?s.leg:cur.roles.length-1;
   const rest=cur.wps.slice(leg+1),roles=cur.roles.slice(leg);
   if(!rest.length)return;
@@ -1150,17 +1219,18 @@ async function reroute(ll){
     const rt=await route([ll,...rest]);if(!nav)return;
     cur.line=rt.line;cur.legs=rt.legs;cur.wps=[ll,...rest];cur.roles=roles;persist();
     if(routeLn)routeLn.setLatLngs(cur.line);
-    const steps=buildNav(rt.legs,roles);
+    nav.cum=lineCum(cur.line);nav.prog=nav.maxProg=0;nav.pos=null;
+    const steps=buildNav(rt.legs,roles,cur.line,nav.cum);
     nav.steps=steps;nav.idx=steps[0]&&steps[0].kind==='depart'?1:0;
   }catch(e){}
 }
 $('#navgo').addEventListener('click',startNav);
 $('#nav-end').addEventListener('click',stopNav);
 if(S.rotMap===undefined)S.rotMap=true;
-$('#nav-rot').addEventListener('click',()=>{S.rotMap=!S.rotMap;persist();lastBear=-99;if(S.rotMap)startCompass();else map.setBearing(0);applyHeading();renderNav(meMk?[meMk.getLatLng().lat,meMk.getLatLng().lng]:null)});
+$('#nav-rot').addEventListener('click',()=>{S.rotMap=!S.rotMap;persist();lastBear=-99;if(S.rotMap){startCompass();setFollow(true)}else{map.setBearing(0);if(nav&&nav.follow)centerMe(false)}applyHeading();renderNav(meMk?[meMk.getLatLng().lat,meMk.getLatLng().lng]:null)});
 $('#nav-voice').addEventListener('click',()=>{S.voice=!S.voice;persist();if(!S.voice)try{speechSynthesis.cancel()}catch(e){}renderNav(meMk?[meMk.getLatLng().lat,meMk.getLatLng().lng]:null)});
 // Nur für Tests am Laptop (localhost): Positionen simulieren
-if(location.hostname==='localhost')window.__nav={bear:()=>map.getBearing(),me:()=>meMk&&meMk.getElement().querySelector('.me').style.transform,spoken:[],pos:(a,b)=>onPos([a,b],5),line:()=>cur&&cur.line,start:()=>{startNav();if(nav&&nav.watch!=null){navigator.geolocation.clearWatch(nav.watch);nav.watch=null}},state:()=>nav&&{idx:nav.idx,n:nav.steps.length,steps:nav.steps.map(s=>s.kind+':'+s.mod+':'+s.name)}};
+if(location.hostname==='localhost')window.__nav={bear:()=>map.getBearing(),me:()=>meMk&&meMk.getElement().querySelector('.me').style.transform,spoken:[],pos:(a,b)=>onPos([a,b],5),line:()=>cur&&cur.line,start:()=>{startNav();if(nav&&nav.watch!=null){navigator.geolocation.clearWatch(nav.watch);nav.watch=null}},legs:()=>cur.legs,map,state:()=>nav&&{follow:nav.follow,prog:nav.prog,at:nav.steps.map(s=>s.at),total:nav.cum[nav.cum.length-1],idx:nav.idx,n:nav.steps.length,steps:nav.steps.map(s=>s.kind+':'+s.mod+':'+s.name)}};
 
 /* ---------- Kartengröße am Handy (Ziehgriff) ---------- */
 {
