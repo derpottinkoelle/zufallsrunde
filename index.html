@@ -149,11 +149,11 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 <div><div id="nav-dist"></div><div id="nav-text"></div></div>
 </div>
 <div class="row">
-<button class="sec" id="nav-voice" aria-pressed="true"></button>
+<button class="sec" id="nav-voice"></button>
 <button class="sec" id="nav-rot" aria-pressed="true"></button>
 <button class="pri" id="nav-end" data-t="navEnd">Beenden</button>
 </div>
-<p class="small" data-t="navAwake">Das Display bleibt an, solange die Navigation läuft.</p>
+<p class="small" id="nav-hint">Das Display bleibt an, solange die Navigation läuft.</p>
 </div>
 <div id="grip" role="separator" aria-orientation="horizontal" tabindex="0" data-ta="aria-label:gripLabel" aria-label="Kartengröße ändern"><span></span></div>
 <aside id="panel">
@@ -313,7 +313,7 @@ de:{
  rheinVeryHigh:' · Hochwasser: Uferwege sind wahrscheinlich teilweise überflutet.',rheinHigh:' · Erhöhter Wasserstand: Wege direkt am Ufer können stellenweise unter Wasser stehen.',
  rheinLow:' · Niedrigwasser',rheinNormal:' · normaler Wasserstand',rheinErr:'Rheinpegel gerade nicht abrufbar.',
  capOsm:'Foto aus OpenStreetMap',capCommons:'Foto: Wikimedia Commons',capWiki:'Foto: Wikipedia',capNear:'Foto aus der Nähe (Wikimedia Commons)',
- navStart:'Navigation starten',navGmaps:'In Google Maps navigieren',navEnd:'Beenden',voiceOn:'🔊 Ansage an',voiceOff:'🔇 Ansage aus',recenter:'◎ Zurück zu mir',navFollow:'Dem Weg folgen, dann {x}',navToGoal:'Dem Weg folgen bis zum Ziel',navToHome:'Dem Weg folgen bis zum Start',rotOn:'🧭 Karte dreht mit',rotOff:'🧭 Norden oben',
+ navStart:'Navigation starten',navGmaps:'In Google Maps navigieren',navEnd:'Beenden',voiceOn:'🔊 Ansage an',voiceOff:'🔇 Ansage aus',toneOn:'🔔 Signaltöne',toneHint:'Töne steigen = rechts, fallen = links. Einmal = gleich, zweimal = jetzt.',recenter:'◎ Zurück zu mir',navFollow:'Dem Weg folgen, dann {x}',navToGoal:'Dem Weg folgen bis zum Ziel',navToHome:'Dem Weg folgen bis zum Start',rotOn:'🧭 Karte dreht mit',rotOff:'🧭 Norden oben',
  navOld:'Für die Navigation diese Runde bitte einmal neu planen.',navWait:'Warte auf GPS …',navAwake:'Das Display bleibt an, solange die Navigation läuft.',
  navIn:'In {d} Metern',navNow:'Jetzt',navGo:'Navigation läuft. Los geht’s!',navTurn:'{dir} abbiegen',navRound:'im Kreisverkehr die {n}. Ausfahrt nehmen',navUturn:'wenden',
  navStraight:'Geradeaus weiter',navAtGoal:'Ziel erreicht: {n}. Jetzt geht es auf anderem Weg zurück.',navHalf:'Halbzeit! Jetzt geht es zurück.',navHome:'Zurück am Start. Schöne Runde!',
@@ -380,7 +380,7 @@ ksh:{
  rheinVeryHigh:' · Huhwasser: De Wääch am Ufer stonn wahrscheinlich deils unger Wasser.',rheinHigh:' · Dä Rhing es jet höher: Wääch direk am Ufer künnte stellewies nass sin.',
  rheinLow:' · winnich Wasser',rheinNormal:' · normale Wasserstand',rheinErr:'Rheinpegel jrad nit ze krije.',
  capOsm:'Foto us OpenStreetMap',capCommons:'Foto: Wikimedia Commons',capWiki:'Foto: Wikipedia',capNear:'Foto us dr Nöh (Wikimedia Commons)',
- navStart:'Navi aanmaache',navGmaps:'En Google Maps navijeere',navEnd:'Ophüre',voiceOn:'🔊 Aansage aan',voiceOff:'🔇 Aansage us',recenter:'◎ Widder zo mir',navFollow:'Dem Wääch noh, dann {x}',navToGoal:'Dem Wääch noh bes zom Ziel',navToHome:'Dem Wääch noh bes zom Start',rotOn:'🧭 Kaat dräht met',rotOff:'🧭 Norde bovve',
+ navStart:'Navi aanmaache',navGmaps:'En Google Maps navijeere',navEnd:'Ophüre',voiceOn:'🔊 Aansage aan',voiceOff:'🔇 Aansage us',toneOn:'🔔 Signaltön',toneHint:'Tön jonn erop = räächs, eraf = links. Eimol = jlich, zweimol = jetz.',recenter:'◎ Widder zo mir',navFollow:'Dem Wääch noh, dann {x}',navToGoal:'Dem Wääch noh bes zom Ziel',navToHome:'Dem Wääch noh bes zom Start',rotOn:'🧭 Kaat dräht met',rotOff:'🧭 Norde bovve',
  navOld:'För et Navi de Rund bitte eimol neu plane.',navWait:'Waade op GPS …',navAwake:'Dä Bildschirm bliev aan, solang et Navi läuf.',
  navIn:'En {d} Meter',navNow:'Jetz',navGo:'Et Navi läuf. Loss jonn!',navTurn:'{dir} afbeeje',navRound:'em Kreisverkehr de {n}. Usfahrt nemme',navUturn:'ömdriehe',
  navStraight:'Jradus wigger',navAtGoal:'Ehr sid am Ziel: {n}. Jetz jeiht et op nem andere Wääch zeröck.',navHalf:'Halv Zigg! Jetz jeiht et zeröck.',navHome:'Widder am Start. Dat wor en schön Rund!',
@@ -900,7 +900,7 @@ async function finishRun(){
   if(newB.length){const b=newB.map(id=>BADGES.find(x=>x[0]===id)[1]+' '+bName(id)).join(', ');msg+=t('celebBadge',{b});voice+=' '+t('sayBadge',{b:newB.map(bName).join(', ')})}
   if(after.ri>before.ri){msg+=t('celebRank',{r:t('ranks')[after.ri]});voice+=' '+t('sayRank',{r:t('ranks')[after.ri]})}
   setStatus(msg,false,true);
-  if(hadNav)say(voice);
+  if(hadNav)say(voice,['goal']);
   renderStats();
 }
 $('#done').addEventListener('click',async()=>{await finishRun();if(nav)stopNav()});
@@ -988,7 +988,8 @@ $('#gpx').addEventListener('click',()=>{
 const ANG={straight:0,'slight right':45,right:90,'sharp right':135,uturn:180,'slight left':-45,left:-90,'sharp left':-135};
 const TURNISH=/^(left|right|sharp left|sharp right|slight left|slight right|uturn)$/;
 let nav=null;
-if(S.voice===undefined)S.voice=true;
+// Ansage-Art: 'voice' (Sprache), 'tone' (Signaltöne) oder 'off'; ältere Stände kannten nur an/aus
+if(!S.snd)S.snd=S.voice===false?'off':'voice';
 /* Strecke als Weg-Kilometer: cum[i] = Meter vom Start bis Punkt i */
 function lineCum(line){const c=[0];for(let i=1;i<line.length;i++)c.push(c[i-1]+dist(line[i-1],line[i]));return c}
 function pointAt(line,cum,m){
@@ -1043,11 +1044,49 @@ function buildNav(legs,roles,line,cum){
 }
 const cap1=x=>x.charAt(0).toUpperCase()+x.slice(1);
 function instr(s,d){return s.kind==='arrive'||s.kind==='depart'?core(s):(d?t('navIn',{d}):t('navNow'))+' '+core(s)}
-// Ansagen kurz über Musik/Podcast legen statt sie anzuhalten (Safari ab iOS 17, Audio Session API)
-function audioMix(){try{if(navigator.audioSession&&navigator.audioSession.type!=='transient')navigator.audioSession.type='transient'}catch(e){}}
-function say(text){
+/* Sprache unterbricht auf dem iPhone den laufenden Ton, und nicht jede App (z. B. Overcast) spielt danach
+   selbst weiter. Signaltöne erzeugt die App selbst und meldet sie als „ambient“ an: zum Dazumischen. */
+function audioMix(){try{const ty=S.snd==='tone'?'ambient':'transient';if(navigator.audioSession&&navigator.audioSession.type!==ty)navigator.audioSession.type=ty}catch(e){}}
+let actx=null,toneEnd=0;
+// iOS gibt Ton nur nach einem Tipp frei: deshalb beim Start der Navigation und beim Umschalten aufrufen
+function toneReady(){
+  if(S.snd!=='tone')return;audioMix();
+  try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume().catch(()=>{})}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(nav&&document.visibilityState==='visible')toneReady()});
+// [Tonhöhe in Hz, Dauer in s]; 0 = Pause
+const TONES={right:[[620,.13],[930,.2]],left:[[930,.13],[620,.2]],uturn:[[780,.12],[520,.12],[780,.2]],round:[[780,.09],[780,.09],[780,.09]],
+  start:[[780,.18]],goal:[[523,.13],[659,.13],[784,.13],[1047,.32]],off:[[330,.22],[0,.06],[330,.3]]};
+const toneOf=s=>s.kind==='arrive'?'goal':s.kind==='round'?'round':s.mod==='uturn'?'uturn':/left/.test(s.mod)?'left':/right/.test(s.mod)?'right':'start';
+// Rechts klingt eher im rechten Ohr, links im linken
+function playTones(names){
+  if(window.__nav)window.__nav.tones.push(names.join('+'));
+  toneReady();if(!actx)return;
+  const play=()=>{
+    let at=Math.max(actx.currentTime+.05,toneEnd);
+    for(const n of names){
+      if(n==='pause'){at+=.35;continue}
+      let out=actx.destination;
+      if(actx.createStereoPanner){const p=actx.createStereoPanner();p.pan.value=n==='left'?-.7:n==='right'?.7:0;p.connect(out);out=p}
+      for(const [hz,len] of TONES[n]){
+        if(hz){
+          const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=hz;
+          g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.8,at+.015);g.gain.setValueAtTime(.8,at+len*.6);g.gain.linearRampToValueAtTime(0,at+len);
+          o.connect(g).connect(out);o.start(at);o.stop(at+len+.02);
+        }
+        at+=len+.03;
+      }
+      at+=.18;
+    }
+    toneEnd=at;
+  };
+  if(actx.state==='running')play();
+  else{const asked=Date.now();actx.resume().then(()=>{if(Date.now()-asked<2500)play()}).catch(()=>{})}
+}
+function say(text,tones){
   if(window.__nav)window.__nav.spoken.push(text);
-  if(!S.voice||!('speechSynthesis' in window))return;
+  if(S.snd==='tone'){if(tones)playTones(tones);return}
+  if(S.snd!=='voice'||!('speechSynthesis' in window))return;
   audioMix();
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';
     const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}
@@ -1138,7 +1177,9 @@ function renderNav(ll){
   // Noch weit weg: erst mal dem Weg folgen, das nächste Manöver steht dahinter
   $('#nav-arrow').style.transform=`rotate(${s&&s.kind!=='arrive'&&!far?(ANG[s.mod]||0):0}deg)`;
   $('#nav-text').textContent=!s?t('navStraight'):far?t(s.kind==='arrive'?(s.role==='goal'?'navToGoal':'navToHome'):'navFollow',{x:core(s)}):cap1(core(s));
-  $('#nav-dist').textContent=!ll?t('navWait'):s?(d<10?t('navNow'):fmtM(d)):'';  const v=$('#nav-voice');v.textContent=t(S.voice?'voiceOn':'voiceOff');v.setAttribute('aria-pressed',S.voice);
+  $('#nav-dist').textContent=!ll?t('navWait'):s?(d<10?t('navNow'):fmtM(d)):'';
+  $('#nav-voice').textContent=t({voice:'voiceOn',tone:'toneOn',off:'voiceOff'}[S.snd]);
+  $('#nav-hint').textContent=t(S.snd==='tone'?'toneHint':'navAwake');
   const r=$('#nav-rot');r.textContent=t(S.rotMap?'rotOn':'rotOff');r.setAttribute('aria-pressed',!!S.rotMap);
 }
 async function keepAwake(){try{if(nav&&'wakeLock' in navigator&&document.visibilityState==='visible')nav.lock=await navigator.wakeLock.request('screen')}catch(e){}}
@@ -1146,12 +1187,12 @@ document.addEventListener('visibilitychange',()=>{if(nav&&document.visibilitySta
 function startNav(){
   if(!cur||!cur.legs||!cur.wps){setStatus(t('navOld'),false,true);return}
   if(!navigator.geolocation){setStatus(t('geoUnsupported'),true);return}
-  stopNav();audioMix();startCompass();
+  stopNav();audioMix();toneReady();startCompass();
   const cum=lineCum(cur.line),steps=buildNav(cur.legs,cur.roles,cur.line,cum);
   nav={cum,prog:0,maxProg:0,pos:null,follow:true,steps,idx:steps[0]&&steps[0].kind==='depart'?1:0,off:0,rr:0,meas:0,last:null,t0:Date.now(),goalHit:false};
   $('#nav').hidden=false;
   if(innerWidth<=760){document.documentElement.style.setProperty('--mapH','62%');setTimeout(()=>map.invalidateSize(),60)}
-  say(t('navGo'));renderNav(null);keepAwake();
+  say(t('navGo'),['start']);renderNav(null);keepAwake();
   nav.watch=navigator.geolocation.watchPosition(p=>onPos([p.coords.latitude,p.coords.longitude],p.coords.accuracy,p.coords),
     e=>setStatus(t(e.code===1?'geoDenied':'geoNotFound'),true),{enableHighAccuracy:true,maximumAge:2000});
 }
@@ -1193,20 +1234,20 @@ function onPos(ll,acc,coords){
     // Manöver, die hinter uns liegen, abhaken
     let s;
     while((s=nav.steps[nav.idx])&&s.at-nav.prog<-5){
-      if(s.kind==='arrive'&&!s.said&&dist(ll,s.ll)<100){say(core(s));if(s.role==='goal')nav.goalHit=true}
+      if(s.kind==='arrive'&&!s.said&&dist(ll,s.ll)<100){say(core(s),['goal']);if(s.role==='goal')nav.goalHit=true}
       nav.idx++;
     }
     if(s){
       const d=s.at-nav.prog;
       if(d<th.now&&!s.said){
-        s.said=s.pre=1;let txt=instr(s,0);
+        s.said=s.pre=1;let txt=instr(s,0);const k=toneOf(s),tn=k==='goal'?[k]:[k,k];   // zweimal = jetzt
         // Kurz danach schon das nächste Abbiegen? Dann gleich mit ansagen.
         const n2=nav.steps[nav.idx+1];
-        if(s.kind==='turn'&&n2&&n2.kind==='turn'&&n2.at-s.at<th.pre*.6){txt+=', '+t('navThen',{dir:t('dirw')[n2.mod]||n2.mod});n2.pre=1}
-        say(txt);
+        if(s.kind==='turn'&&n2&&n2.kind==='turn'&&n2.at-s.at<th.pre*.6){txt+=', '+t('navThen',{dir:t('dirw')[n2.mod]||n2.mod});n2.pre=1;tn.push('pause',toneOf(n2))}
+        say(txt,tn);
         if(s.kind==='arrive'&&s.role==='goal')nav.goalHit=true;
         if(s.kind==='arrive'&&s.role==='home'){renderNav(ll);const n=nav;setTimeout(()=>finishRun(),4500);setTimeout(()=>{if(nav===n)stopNav()},12000);return}
-      }else if(d<th.pre&&!s.pre&&s.kind!=='arrive'){s.pre=1;say(instr(s,Math.max(10,Math.round(d/10)*10)))}
+      }else if(d<th.pre&&!s.pre&&s.kind!=='arrive'){s.pre=1;say(instr(s,Math.max(10,Math.round(d/10)*10)),[toneOf(s)])}
     }
   }
   renderNav(ll);
@@ -1214,7 +1255,7 @@ function onPos(ll,acc,coords){
   const s=nav.steps[nav.idx],leg=s?s.leg:cur.roles.length-1;
   const rest=cur.wps.slice(leg+1),roles=cur.roles.slice(leg);
   if(!rest.length)return;
-  say(t('navOff'));
+  say(t('navOff'),['off']);
   try{
     const rt=await route([ll,...rest]);if(!nav)return;
     cur.line=rt.line;cur.legs=rt.legs;cur.wps=[ll,...rest];cur.roles=roles;persist();
@@ -1228,9 +1269,12 @@ $('#navgo').addEventListener('click',startNav);
 $('#nav-end').addEventListener('click',stopNav);
 if(S.rotMap===undefined)S.rotMap=true;
 $('#nav-rot').addEventListener('click',()=>{S.rotMap=!S.rotMap;persist();lastBear=-99;if(S.rotMap){startCompass();setFollow(true)}else{map.setBearing(0);if(nav&&nav.follow)centerMe(false)}applyHeading();renderNav(meMk?[meMk.getLatLng().lat,meMk.getLatLng().lng]:null)});
-$('#nav-voice').addEventListener('click',()=>{S.voice=!S.voice;persist();if(!S.voice)try{speechSynthesis.cancel()}catch(e){}renderNav(meMk?[meMk.getLatLng().lat,meMk.getLatLng().lng]:null)});
+$('#nav-voice').addEventListener('click',()=>{
+  S.snd={voice:'tone',tone:'off',off:'voice'}[S.snd];persist();try{speechSynthesis.cancel()}catch(e){}audioMix();
+  if(S.snd==='tone')playTones(['right','pause','left']);   // Hörprobe: erst rechts, dann links
+  renderNav(meMk?[meMk.getLatLng().lat,meMk.getLatLng().lng]:null)});
 // Nur für Tests am Laptop (localhost): Positionen simulieren
-if(location.hostname==='localhost')window.__nav={bear:()=>map.getBearing(),me:()=>meMk&&meMk.getElement().querySelector('.me').style.transform,spoken:[],pos:(a,b)=>onPos([a,b],5),line:()=>cur&&cur.line,start:()=>{startNav();if(nav&&nav.watch!=null){navigator.geolocation.clearWatch(nav.watch);nav.watch=null}},legs:()=>cur.legs,map,state:()=>nav&&{follow:nav.follow,prog:nav.prog,at:nav.steps.map(s=>s.at),total:nav.cum[nav.cum.length-1],idx:nav.idx,n:nav.steps.length,steps:nav.steps.map(s=>s.kind+':'+s.mod+':'+s.name)}};
+if(location.hostname==='localhost')window.__nav={tones:[],ctx:()=>actx,bear:()=>map.getBearing(),me:()=>meMk&&meMk.getElement().querySelector('.me').style.transform,spoken:[],pos:(a,b)=>onPos([a,b],5),line:()=>cur&&cur.line,start:()=>{startNav();if(nav&&nav.watch!=null){navigator.geolocation.clearWatch(nav.watch);nav.watch=null}},legs:()=>cur.legs,map,state:()=>nav&&{follow:nav.follow,prog:nav.prog,at:nav.steps.map(s=>s.at),total:nav.cum[nav.cum.length-1],idx:nav.idx,n:nav.steps.length,steps:nav.steps.map(s=>s.kind+':'+s.mod+':'+s.name)}};
 
 /* ---------- Kartengröße am Handy (Ziehgriff) ---------- */
 {
