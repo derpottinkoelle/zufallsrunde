@@ -33,10 +33,20 @@ h1,h2,.big{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-
 .nav-main{display:flex;gap:14px;align-items:center;margin-bottom:8px}
 #nav-arrow{width:64px;height:64px;flex:none;color:var(--sun);transition:transform .3s}
 #nav-dist{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:34px;line-height:1}
-#nav-text{font-size:18px;font-weight:600;line-height:1.25}
+#nav-text{font-size:18px;font-weight:600;line-height:1.25;height:2.5em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+/* Beim Erreichen des Ziels darf der Text länger sein, sonst bleibt die Leiste immer gleich hoch */
+#nav.arr #nav-text{height:auto;min-height:2.5em;-webkit-line-clamp:4}
+#nav-dist{min-height:34px}
+/* Drei feste, gleich breite Knöpfe: beim Umschalten verrutscht nichts */
+.nav-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nav-btns button{height:54px;padding:2px 6px;font-size:15px;line-height:1.15}
+#nav-end.ask{background:#e4572e;color:#fff}
+/* Während der Navigation: nichts zum Neuplanen, damit sie nicht aus Versehen endet */
+body.navi .nonav{display:none}
+button,summary,label,#nav,#grip{touch-action:manipulation}
 #nav .pri{background:var(--sun);color:#0f1a2e}
 #nav .sec{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
-#nav .small{color:#cfdcf5;margin:6px 0 0;font-size:13px}
+#nav .small{color:#cfdcf5;margin:6px 0 0;font-size:13px;line-height:1.35;min-height:2.7em}
 @media(max-width:760px){#nav{left:0}}
 @media(prefers-reduced-motion:reduce){#nav-arrow{transition:none}}
 @media(max-width:760px){
@@ -148,7 +158,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 <svg id="nav-arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 41 25H30v20H18V25H7Z" fill="currentColor"/></svg>
 <div><div id="nav-dist"></div><div id="nav-text"></div></div>
 </div>
-<div class="row">
+<div class="nav-btns">
 <button class="sec" id="nav-voice"></button>
 <button class="sec" id="nav-rot" aria-pressed="true"></button>
 <button class="pri" id="nav-end" data-t="navEnd">Beenden</button>
@@ -188,7 +198,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 </ol>
 </details>
 
-<div id="gobox">
+<div id="gobox" class="nonav">
 <button class="go" id="go" data-t="go" data-ta="title:goSub">Zufällige Runde planen</button>
 <p class="mute" id="go-sub" data-t="goSub"></p>
 </div>
@@ -205,16 +215,16 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 <div><b id="r-min"></b><span data-t="minApprox">Minuten ca.</span></div>
 <div><b id="r-goal"></b><span data-t="toGoal">bis zum Ziel</span></div>
 </div>
-<div class="row" style="margin-bottom:8px">
+<div class="row nonav" style="margin-bottom:8px">
 <button class="pri" id="navgo" data-t="navStart" data-ta="title:navStartTip">Navigation starten</button>
 <a class="sec btnlink" id="gmaps" target="_blank" rel="noopener" data-t="navGmaps" data-ta="title:navGmapsTip">In Google Maps navigieren</a>
 </div>
-<p class="mute help" data-t="navHelp"></p>
-<div class="row">
+<p class="mute help nonav" data-t="navHelp"></p>
+<div class="row nonav">
 <button class="sec" id="again" data-t="again" data-ta="title:againTip">Andere Runde</button>
 <button class="sec" id="other" data-t="other" data-ta="title:otherTip">Anderes Ziel</button>
 </div>
-<p class="mute help" data-t="againHelp"></p>
+<p class="mute help nonav" data-t="againHelp"></p>
 <div class="row" style="margin-top:8px">
 <button class="pri" id="done" data-t="doneBtn">✓ Runde geschafft</button>
 <button class="sec" id="gpx" data-t="gpx">GPX speichern</button>
@@ -313,7 +323,7 @@ de:{
  rheinVeryHigh:' · Hochwasser: Uferwege sind wahrscheinlich teilweise überflutet.',rheinHigh:' · Erhöhter Wasserstand: Wege direkt am Ufer können stellenweise unter Wasser stehen.',
  rheinLow:' · Niedrigwasser',rheinNormal:' · normaler Wasserstand',rheinErr:'Rheinpegel gerade nicht abrufbar.',
  capOsm:'Foto aus OpenStreetMap',capCommons:'Foto: Wikimedia Commons',capWiki:'Foto: Wikipedia',capNear:'Foto aus der Nähe (Wikimedia Commons)',
- navStart:'Navigation starten',navGmaps:'In Google Maps navigieren',navEnd:'Beenden',voiceOn:'🔊 Ansage an',voiceOff:'🔇 Ansage aus',toneOn:'🔔 Signaltöne',toneHint:'Töne steigen = rechts, fallen = links. Einmal = gleich, zweimal = jetzt.',recenter:'◎ Zurück zu mir',navFollow:'Dem Weg folgen, dann {x}',navToGoal:'Dem Weg folgen bis zum Ziel',navToHome:'Dem Weg folgen bis zum Start',rotOn:'🧭 Karte dreht mit',rotOff:'🧭 Norden oben',
+ navStart:'Navigation starten',navGmaps:'In Google Maps navigieren',navEnd:'Beenden',navEndQ:'Wirklich beenden?',navNoGps:'Suche GPS …',voiceOn:'🔊 Ansage an',voiceOff:'🔇 Ansage aus',toneOn:'🔔 Signaltöne',toneHint:'Töne steigen = rechts, fallen = links. Einmal = gleich, zweimal = jetzt.',recenter:'◎ Zurück zu mir',navFollow:'Dem Weg folgen, dann {x}',navToGoal:'Dem Weg folgen bis zum Ziel',navToHome:'Dem Weg folgen bis zum Start',rotOn:'🧭 Karte dreht mit',rotOff:'🧭 Norden oben',
  navOld:'Für die Navigation diese Runde bitte einmal neu planen.',navWait:'Warte auf GPS …',navAwake:'Das Display bleibt an, solange die Navigation läuft.',
  navIn:'In {d} Metern',navNow:'Jetzt',navGo:'Navigation läuft. Los geht’s!',navTurn:'{dir} abbiegen',navRound:'im Kreisverkehr die {n}. Ausfahrt nehmen',navUturn:'wenden',
  navStraight:'Geradeaus weiter',navAtGoal:'Ziel erreicht: {n}. Jetzt geht es auf anderem Weg zurück.',navHalf:'Halbzeit! Jetzt geht es zurück.',navHome:'Zurück am Start. Schöne Runde!',
@@ -380,7 +390,7 @@ ksh:{
  rheinVeryHigh:' · Huhwasser: De Wääch am Ufer stonn wahrscheinlich deils unger Wasser.',rheinHigh:' · Dä Rhing es jet höher: Wääch direk am Ufer künnte stellewies nass sin.',
  rheinLow:' · winnich Wasser',rheinNormal:' · normale Wasserstand',rheinErr:'Rheinpegel jrad nit ze krije.',
  capOsm:'Foto us OpenStreetMap',capCommons:'Foto: Wikimedia Commons',capWiki:'Foto: Wikipedia',capNear:'Foto us dr Nöh (Wikimedia Commons)',
- navStart:'Navi aanmaache',navGmaps:'En Google Maps navijeere',navEnd:'Ophüre',voiceOn:'🔊 Aansage aan',voiceOff:'🔇 Aansage us',toneOn:'🔔 Signaltön',toneHint:'Tön jonn erop = räächs, eraf = links. Eimol = jlich, zweimol = jetz.',recenter:'◎ Widder zo mir',navFollow:'Dem Wääch noh, dann {x}',navToGoal:'Dem Wääch noh bes zom Ziel',navToHome:'Dem Wääch noh bes zom Start',rotOn:'🧭 Kaat dräht met',rotOff:'🧭 Norde bovve',
+ navStart:'Navi aanmaache',navGmaps:'En Google Maps navijeere',navEnd:'Ophüre',navEndQ:'Wirklich ophüre?',navNoGps:'Ich söke GPS …',voiceOn:'🔊 Aansage aan',voiceOff:'🔇 Aansage us',toneOn:'🔔 Signaltön',toneHint:'Tön jonn erop = räächs, eraf = links. Eimol = jlich, zweimol = jetz.',recenter:'◎ Widder zo mir',navFollow:'Dem Wääch noh, dann {x}',navToGoal:'Dem Wääch noh bes zom Ziel',navToHome:'Dem Wääch noh bes zom Start',rotOn:'🧭 Kaat dräht met',rotOff:'🧭 Norde bovve',
  navOld:'För et Navi de Rund bitte eimol neu plane.',navWait:'Waade op GPS …',navAwake:'Dä Bildschirm bliev aan, solang et Navi läuf.',
  navIn:'En {d} Meter',navNow:'Jetz',navGo:'Et Navi läuf. Loss jonn!',navTurn:'{dir} afbeeje',navRound:'em Kreisverkehr de {n}. Usfahrt nemme',navUturn:'ömdriehe',
  navStraight:'Jradus wigger',navAtGoal:'Ehr sid am Ziel: {n}. Jetz jeiht et op nem andere Wääch zeröck.',navHalf:'Halv Zigg! Jetz jeiht et zeröck.',navHome:'Widder am Start. Dat wor en schön Rund!',
@@ -1046,7 +1056,7 @@ const cap1=x=>x.charAt(0).toUpperCase()+x.slice(1);
 function instr(s,d){return s.kind==='arrive'||s.kind==='depart'?core(s):(d?t('navIn',{d}):t('navNow'))+' '+core(s)}
 /* Sprache unterbricht auf dem iPhone den laufenden Ton, und nicht jede App (z. B. Overcast) spielt danach
    selbst weiter. Signaltöne erzeugt die App selbst und meldet sie als „ambient“ an: zum Dazumischen. */
-function audioMix(){try{const ty=S.snd==='tone'?'ambient':'transient';if(navigator.audioSession&&navigator.audioSession.type!==ty)navigator.audioSession.type=ty}catch(e){}}
+function audioMix(){try{const ty=S.snd==='voice'?'transient':'ambient';if(navigator.audioSession&&navigator.audioSession.type!==ty)navigator.audioSession.type=ty}catch(e){}}
 let actx=null,toneEnd=0;
 // iOS gibt Ton nur nach einem Tipp frei: deshalb beim Start der Navigation und beim Umschalten aufrufen
 function toneReady(){
@@ -1054,6 +1064,8 @@ function toneReady(){
   try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume().catch(()=>{})}catch(e){}
 }
 document.addEventListener('visibilitychange',()=>{if(nav&&document.visibilityState==='visible')toneReady()});
+// Ton aus: Tonausgabe ganz ruhen lassen
+function toneRest(){toneEnd=0;try{if(actx&&actx.state==='running')actx.suspend().catch(()=>{})}catch(e){}}
 // [Tonhöhe in Hz, Dauer in s]; 0 = Pause
 const TONES={right:[[620,.13],[930,.2]],left:[[930,.13],[620,.2]],uturn:[[780,.12],[520,.12],[780,.2]],round:[[780,.09],[780,.09],[780,.09]],
   start:[[780,.18]],goal:[[523,.13],[659,.13],[784,.13],[1047,.32]],off:[[330,.22],[0,.06],[330,.3]]};
@@ -1177,24 +1189,40 @@ function renderNav(ll){
   // Noch weit weg: erst mal dem Weg folgen, das nächste Manöver steht dahinter
   $('#nav-arrow').style.transform=`rotate(${s&&s.kind!=='arrive'&&!far?(ANG[s.mod]||0):0}deg)`;
   $('#nav-text').textContent=!s?t('navStraight'):far?t(s.kind==='arrive'?(s.role==='goal'?'navToGoal':'navToHome'):'navFollow',{x:core(s)}):cap1(core(s));
-  $('#nav-dist').textContent=!ll?t('navWait'):s?(d<10?t('navNow'):fmtM(d)):'';
+  $('#nav').classList.toggle('arr',!!s&&s.kind==='arrive'&&!far);
+  $('#nav-dist').textContent=!ll?t('navWait'):nav.lost?t('navNoGps'):s?(d<10?t('navNow'):fmtM(d)):'';
   $('#nav-voice').textContent=t({voice:'voiceOn',tone:'toneOn',off:'voiceOff'}[S.snd]);
   $('#nav-hint').textContent=t(S.snd==='tone'?'toneHint':'navAwake');
   const r=$('#nav-rot');r.textContent=t(S.rotMap?'rotOn':'rotOff');r.setAttribute('aria-pressed',!!S.rotMap);
 }
+/* GPS-Wächter: Das iPhone hört manchmal auf, Positionen zu liefern (Anruf, andere App, Display aus).
+   Dann fragt die App von selbst neu an, statt mit stehendem Punkt hängen zu bleiben. */
+function watchGps(){
+  if(!nav)return;const n=nav;
+  if(n.watch!=null)navigator.geolocation.clearWatch(n.watch);
+  n.asked=Date.now();
+  n.watch=navigator.geolocation.watchPosition(p=>{if(nav!==n)return;n.fix=Date.now();n.lost=false;onPos([p.coords.latitude,p.coords.longitude],p.coords.accuracy,p.coords)},
+    e=>{if(nav===n&&e.code===1)setStatus(t('geoDenied'),true)},{enableHighAccuracy:true,maximumAge:2000});
+}
+const meLL=()=>meMk?[meMk.getLatLng().lat,meMk.getLatLng().lng]:null;
+setInterval(()=>{
+  if(!nav||document.visibilityState!=='visible')return;
+  const now=Date.now();
+  if(now-Math.max(nav.fix,nav.asked)>15000)watchGps();
+  if(!nav.lost&&now-nav.fix>40000){nav.lost=true;renderNav(meLL())}
+},5000);
 async function keepAwake(){try{if(nav&&'wakeLock' in navigator&&document.visibilityState==='visible')nav.lock=await navigator.wakeLock.request('screen')}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(nav&&document.visibilityState==='visible')keepAwake()});
+document.addEventListener('visibilitychange',()=>{if(nav&&document.visibilityState==='visible'){keepAwake();watchGps()}});
 function startNav(){
   if(!cur||!cur.legs||!cur.wps){setStatus(t('navOld'),false,true);return}
   if(!navigator.geolocation){setStatus(t('geoUnsupported'),true);return}
   stopNav();audioMix();toneReady();startCompass();
   const cum=lineCum(cur.line),steps=buildNav(cur.legs,cur.roles,cur.line,cum);
-  nav={cum,prog:0,maxProg:0,pos:null,follow:true,steps,idx:steps[0]&&steps[0].kind==='depart'?1:0,off:0,rr:0,meas:0,last:null,t0:Date.now(),goalHit:false};
-  $('#nav').hidden=false;
+  nav={fix:Date.now(),asked:0,lost:false,cum,prog:0,maxProg:0,pos:null,follow:true,steps,idx:steps[0]&&steps[0].kind==='depart'?1:0,off:0,rr:0,meas:0,last:null,t0:Date.now(),goalHit:false};
+  $('#nav').hidden=false;document.body.classList.add('navi');endAsk(false);
   if(innerWidth<=760){document.documentElement.style.setProperty('--mapH','62%');setTimeout(()=>map.invalidateSize(),60)}
   say(t('navGo'),['start']);renderNav(null);keepAwake();
-  nav.watch=navigator.geolocation.watchPosition(p=>onPos([p.coords.latitude,p.coords.longitude],p.coords.accuracy,p.coords),
-    e=>setStatus(t(e.code===1?'geoDenied':'geoNotFound'),true),{enableHighAccuracy:true,maximumAge:2000});
+  watchGps();
 }
 function stopNav(){
   if(!nav)return;
@@ -1202,7 +1230,10 @@ function stopNav(){
   if(nav.meas>=300&&cur&&!cur.done)finishRun();
   if(nav.watch!=null)navigator.geolocation.clearWatch(nav.watch);
   try{nav.lock&&nav.lock.release()}catch(e){}
-  nav=null;$('#nav').hidden=true;$('#recenter').hidden=true;
+  nav=null;document.body.classList.remove('navi');endAsk(false);$('#nav').hidden=true;
+  // Ohne Navigation kommt keine Position mehr: keinen stehengebliebenen Punkt zeigen
+  if(watchId===null&&meMk){meMk.remove();meMk=null}
+  toneRest();$('#recenter').hidden=true;
   try{speechSynthesis.cancel()}catch(e){}
   if(S.rotMap){lastBear=0;map.setBearing(0)}
   document.documentElement.style.setProperty('--mapH',(S.mapH||40)+'%');setTimeout(()=>map.invalidateSize(),60);
@@ -1221,7 +1252,8 @@ function onPos(ll,acc,coords){
   // Fortschritt entlang der Strecke bestimmen
   const moved=nav.pos?dist(nav.pos,ll):0,total=nav.cum[nav.cum.length-1];
   const goalStep=nav.steps.slice(nav.idx).find(x=>x.kind==='arrive'),limit=goalStep?goalStep.at:total;
-  let m=matchLine(ll,Math.max(0,nav.maxProg-40),Math.min(total,nav.prog+moved*1.5+100),nav.prog+moved);
+  // Nie über das nächste Ziel hinaus: sonst hält ein GPS-Sprung in Startnähe die Runde für beendet
+  let m=matchLine(ll,Math.max(0,nav.maxProg-40),Math.min(total,limit+60,nav.prog+moved*1.5+100),nav.prog+moved);
   if(!m||m.off>th.off){
     // Abkürzung genommen? Weiter vorn auf der Strecke suchen, aber nicht über das Ziel hinweg
     const f=matchLine(ll,nav.prog,limit,nav.prog);if(f&&f.off<th.off*.6)m=f;
@@ -1266,32 +1298,44 @@ function onPos(ll,acc,coords){
   }catch(e){}
 }
 $('#navgo').addEventListener('click',startNav);
-$('#nav-end').addEventListener('click',stopNav);
+// Beenden erst nach Rückfrage; ein schneller Doppeltipp zählt nicht als Bestätigung
+let endAt=0,endTimer=null;
+function endAsk(on){clearTimeout(endTimer);endAt=on?Date.now():0;const b=$('#nav-end');b.classList.toggle('ask',on);b.textContent=t(on?'navEndQ':'navEnd');
+  if(on)endTimer=setTimeout(()=>endAsk(false),5000)}
+$('#nav-end').addEventListener('click',()=>{if(!endAt)endAsk(true);else if(Date.now()-endAt>600)stopNav()});
+// Während der Navigation darf nur die Karte gezoomt werden, nicht die ganze Seite (sonst verschwinden die Knöpfe)
+document.addEventListener('gesturestart',e=>{if(nav)e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(nav&&e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
 if(S.rotMap===undefined)S.rotMap=true;
 $('#nav-rot').addEventListener('click',()=>{S.rotMap=!S.rotMap;persist();lastBear=-99;if(S.rotMap){startCompass();setFollow(true)}else{map.setBearing(0);if(nav&&nav.follow)centerMe(false)}applyHeading();renderNav(meMk?[meMk.getLatLng().lat,meMk.getLatLng().lng]:null)});
 $('#nav-voice').addEventListener('click',()=>{
   S.snd={voice:'tone',tone:'off',off:'voice'}[S.snd];persist();try{speechSynthesis.cancel()}catch(e){}audioMix();
   if(S.snd==='tone')playTones(['right','pause','left']);   // Hörprobe: erst rechts, dann links
+  else toneRest();
   renderNav(meMk?[meMk.getLatLng().lat,meMk.getLatLng().lng]:null)});
 // Nur für Tests am Laptop (localhost): Positionen simulieren
-if(location.hostname==='localhost')window.__nav={tones:[],ctx:()=>actx,bear:()=>map.getBearing(),me:()=>meMk&&meMk.getElement().querySelector('.me').style.transform,spoken:[],pos:(a,b)=>onPos([a,b],5),line:()=>cur&&cur.line,start:()=>{startNav();if(nav&&nav.watch!=null){navigator.geolocation.clearWatch(nav.watch);nav.watch=null}},legs:()=>cur.legs,map,state:()=>nav&&{follow:nav.follow,prog:nav.prog,at:nav.steps.map(s=>s.at),total:nav.cum[nav.cum.length-1],idx:nav.idx,n:nav.steps.length,steps:nav.steps.map(s=>s.kind+':'+s.mod+':'+s.name)}};
+if(location.hostname==='localhost')window.__nav={tones:[],ctx:()=>actx,bear:()=>map.getBearing(),me:()=>meMk&&meMk.getElement().querySelector('.me').style.transform,spoken:[],pos:(a,b)=>onPos([a,b],5),line:()=>cur&&cur.line,start:()=>{startNav();if(nav&&nav.watch!=null){navigator.geolocation.clearWatch(nav.watch);nav.watch=null}},raw:()=>nav,legs:()=>cur.legs,map,state:()=>nav&&{follow:nav.follow,prog:nav.prog,at:nav.steps.map(s=>s.at),total:nav.cum[nav.cum.length-1],idx:nav.idx,n:nav.steps.length,steps:nav.steps.map(s=>s.kind+':'+s.mod+':'+s.name)}};
 
 /* ---------- Kartengröße am Handy (Ziehgriff) ---------- */
 {
   const grip=$('#grip'),root=document.documentElement;
-  const setH=(h,keep)=>{h=Math.min(75,Math.max(15,h));root.style.setProperty('--mapH',h+'%');S.mapH=h;if(keep)persist();
-    requestAnimationFrame(()=>map.invalidateSize());grip.setAttribute('aria-valuenow',Math.round(h))};
+  // Während der Navigation eigene Höhe: nie kleiner als Navi-Leiste plus ein Stück Karte, und nicht dauerhaft merken
+  let navH=62;const curH=()=>nav?navH:S.mapH||40;
+  const setH=(h,keep)=>{const lo=nav?Math.min(70,($('#nav').offsetHeight+150)/innerHeight*100):15;h=Math.min(nav?85:75,Math.max(lo,h));
+    root.style.setProperty('--mapH',h+'%');if(nav)navH=h;else{S.mapH=h;if(keep)persist()}
+    requestAnimationFrame(()=>{map.invalidateSize();if(nav&&nav.follow)centerMe(false)});grip.setAttribute('aria-valuenow',Math.round(h))};
   if(S.mapH)setH(S.mapH);
   let startY=null,startH=0,moved=false;
-  grip.addEventListener('pointerdown',e=>{startY=e.clientY;startH=S.mapH||40;moved=false;grip.setPointerCapture(e.pointerId);grip.classList.add('drag')});
+  grip.addEventListener('pointerdown',e=>{startY=e.clientY;startH=curH();moved=false;grip.setPointerCapture(e.pointerId);grip.classList.add('drag')});
   grip.addEventListener('pointermove',e=>{if(startY===null)return;const dy=e.clientY-startY;if(Math.abs(dy)>4)moved=true;
     if(moved)setH(startH+dy/innerHeight*100)});
   const end=()=>{if(startY===null)return;startY=null;grip.classList.remove('drag');
-    if(!moved)setH((S.mapH||40)>30?22:45,true);   // Antippen: zwischen klein und groß wechseln
-    else{persist();map.invalidateSize()}};
+    if(!moved)setH(nav?(navH>70?62:85):curH()>30?22:45,true);   // Antippen: zwischen klein und groß wechseln
+    else{if(!nav)persist();map.invalidateSize()}};
+  $('#navgo').addEventListener('click',()=>{navH=62});
   grip.addEventListener('pointerup',end);grip.addEventListener('pointercancel',end);
-  grip.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();setH((S.mapH||40)-5,true)}
-    if(e.key==='ArrowDown'){e.preventDefault();setH((S.mapH||40)+5,true)}});
+  grip.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();setH(curH()-5,true)}
+    if(e.key==='ArrowDown'){e.preventDefault();setH(curH()+5,true)}});
   addEventListener('resize',()=>map.invalidateSize());
 }
 
